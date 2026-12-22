@@ -6,41 +6,145 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ELEGANT BRAND | Wear Elegance Everyday</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#fff;color:#222}
-header{background:#111;color:white;padding:22px;text-align:center}
-header h1{letter-spacing:5px;font-size:27px}
-header p{font-size:12px;margin-top:8px;letter-spacing:2px}
-nav{display:flex;justify-content:center;gap:25px;padding:18px;background:#eee}
-nav a{color:#222;text-decoration:none;font-size:13px}
-.hero{background:linear-gradient(135deg,#292321,#89766b);color:white;text-align:center;padding:100px 20px}
-.hero h2{font-size:38px;letter-spacing:3px}
-.hero p{margin:18px 0;font-size:15px}
-.btn{display:inline-block;background:white;color:#222;padding:13px 28px;text-decoration:none;margin-top:15px}
-section{padding:55px 20px;text-align:center}
-h2{letter-spacing:2px;margin-bottom:20px}
-.categories{display:flex;justify-content:center;flex-wrap:wrap;gap:15px}
-.category{background:#eee;padding:35px 25px;min-width:130px}
-footer{background:#111;color:white;text-align:center;padding:30px}
-footer p{margin:10px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: #F8F6F0;
+  color: #393832;
+}
+header {
+  background: #F8F6F0;
+  text-align: center;
+  padding: 28px 15px;
+}
+header h1 {
+  font-family: Georgia, serif;
+  letter-spacing: 5px;
+  font-size: 27px;
+  color: #514839;
+}
+header p {
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 9px;
+  color: #A18B65;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding: 17px 10px;
+  background: #EEE9DE;
+}
+nav a {
+  text-decoration: none;
+  color: #514839;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.hero {
+  text-align: center;
+  padding: 105px 20px;
+  background: linear-gradient(135deg, #E9E1D3, #D8CBB7);
+}
+.hero h2 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  letter-spacing: 2px;
+  color: #514839;
+}
+.hero p {
+  margin: 20px 0;
+  color: #655B4D;
+}
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  background: #A18B65;
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+section {
+  padding: 65px 20px;
+  text-align: center;
+}
+h2 {
+  font-family: Georgia, serif;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  color: #514839;
+}
+section p {
+  color: #756B5D;
+  line-height: 1.8;
+}
+.categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 30px;
+}
+.category {
+  background: #EEE9DE;
+  padding: 38px 25px;
+  min-width: 150px;
+  color: #514839;
+  border: 1px solid #DDD2BF;
+}
+#about {
+  background: #EEE9DE;
+}
+footer {
+  background: #514839;
+  color: #F8F6F0;
+  text-align: center;
+  padding: 40px 20px;
+}
+footer h2 {
+  color: #E6D7B8;
+}
+footer p {
+  margin: 12px;
+  color: #F8F6F0;
+}
+@media(max-width:600px) {
+  .hero h2 {
+    font-size: 28px;
+  }
+  nav {
+    gap: 16px;
+  }
+}
 </style>
 </head>
 <body>
+
 <header>
 <h1>ELEGANT BRAND</h1>
 <p>WEAR ELEGANCE EVERYDAY</p>
 </header>
+
 <nav>
 <a href="#home">HOME</a>
 <a href="#collections">COLLECTIONS</a>
 <a href="#about">ABOUT</a>
 <a href="#contact">CONTACT</a>
 </nav>
+
 <div class="hero" id="home">
 <h2>STYLE YOUR ELEGANCE</h2>
 <p>Discover Fashion. Express Yourself.</p>
 <a class="btn" href="#collections">EXPLORE COLLECTION</a>
 </div>
+
 <section id="collections">
 <h2>OUR COLLECTIONS</h2>
 <p>Find your perfect style with Elegant Brand.</p>
@@ -50,16 +154,19 @@ footer p{margin:10px}
 <div class="category">New Arrivals</div>
 </div>
 </section>
+
 <section id="about">
 <h2>ABOUT ELEGANT BRAND</h2>
-<p>Welcome to Elegant Brand – Wear Elegance Everyday. 
+<p>Welcome to Elegant Brand – Wear Elegance Everyday.<br>
 Discover your style with us.</p>
 </section>
+
 <footer id="contact">
 <h2>CONTACT US</h2>
 <p>ELEGANT BRAND</p>
 <p>Wear Elegance Everyday</p>
 <p>Thank you for visiting!</p>
 </footer>
+
 </body>
 </html>
