@@ -5,34 +5,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ELEGANT BRAND | Wear Elegance Everyday</title>
+
 <style>
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+
 body {
   font-family: Arial, sans-serif;
   background: #F8F6F0;
   color: #393832;
 }
+
 header {
   background: #F8F6F0;
   text-align: center;
   padding: 28px 15px;
 }
+
 header h1 {
   font-family: Georgia, serif;
   letter-spacing: 5px;
   font-size: 27px;
   color: #514839;
 }
+
 header p {
   font-size: 11px;
   letter-spacing: 3px;
   margin-top: 9px;
   color: #A18B65;
 }
+
 nav {
   display: flex;
   justify-content: center;
@@ -41,27 +47,44 @@ nav {
   padding: 17px 10px;
   background: #EEE9DE;
 }
+
 nav a {
   text-decoration: none;
   color: #514839;
   font-size: 12px;
   letter-spacing: 1px;
 }
+
 .hero {
-  text-align: center;
-  padding: 105px 20px;
-  background: linear-gradient(135deg, #E9E1D3, #D8CBB7);
+  width: 100%;
+  padding: 20px;
+  background: #F8F6F0;
 }
-.hero h2 {
+
+.hero-banner {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+section {
+  padding: 65px 20px;
+  text-align: center;
+}
+
+h2 {
   font-family: Georgia, serif;
-  font-size: 36px;
   letter-spacing: 2px;
+  margin-bottom: 20px;
   color: #514839;
 }
-.hero p {
-  margin: 20px 0;
-  color: #655B4D;
+
+section p {
+  color: #756B5D;
+  line-height: 1.8;
 }
+
 .btn {
   display: inline-block;
   padding: 14px 28px;
@@ -69,22 +92,8 @@ nav a {
   color: white;
   text-decoration: none;
   font-size: 12px;
-  letter-spacing: 1px;
 }
-section {
-  padding: 65px 20px;
-  text-align: center;
-}
-h2 {
-  font-family: Georgia, serif;
-  letter-spacing: 2px;
-  margin-bottom: 20px;
-  color: #514839;
-}
-section p {
-  color: #756B5D;
-  line-height: 1.8;
-}
+
 .categories {
   display: flex;
   justify-content: center;
@@ -92,6 +101,7 @@ section p {
   gap: 18px;
   margin-top: 30px;
 }
+
 .category {
   background: #EEE9DE;
   padding: 38px 25px;
@@ -99,32 +109,35 @@ section p {
   color: #514839;
   border: 1px solid #DDD2BF;
 }
+
 #about {
   background: #EEE9DE;
 }
+
 footer {
   background: #514839;
   color: #F8F6F0;
   text-align: center;
   padding: 40px 20px;
 }
+
 footer h2 {
   color: #E6D7B8;
 }
+
 footer p {
   margin: 12px;
   color: #F8F6F0;
 }
+
 @media(max-width:600px) {
-  .hero h2 {
-    font-size: 28px;
-  }
   nav {
     gap: 16px;
   }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -139,11 +152,12 @@ footer p {
 <a href="#contact">CONTACT</a>
 </nav>
 
-<div class="hero" id="home">
-<h2>STYLE YOUR ELEGANCE</h2>
-<p>Discover Fashion. Express Yourself.</p>
-<a class="btn" href="#collections">EXPLORE COLLECTION</a>
-</div>
+<section class="hero" id="home">
+<img
+src="file_0000000058c082109fe203728305ea65.png"
+alt="Elegant Brand Homepage Banner"
+class="hero-banner">
+</section>
 
 <section id="collections">
 <h2>OUR COLLECTIONS</h2>
@@ -170,25 +184,3 @@ Discover your style with us.</p>
 
 </body>
 </html>
-
-<section class="hero">
-  <img
-    src="file_0000000058c082109fe203728305ea65.png"
-    alt="Elegant Brand Homepage Banner"
-    class="hero-banner"
-  >
-</section>
-.hero {
-  width: 100%;
-  padding: 20px;
-  background: #F8F6F0;
-  box-sizing: border-box;
-}
-
-.hero-banner {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
-  border-radius: 8px;
-}
