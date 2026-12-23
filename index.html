@@ -22,21 +22,13 @@ body {
 header {
   background: #F8F6F0;
   text-align: center;
-  padding: 28px 15px;
+  padding: 15px;
 }
 
-header h1 {
-  font-family: Georgia, serif;
-  letter-spacing: 5px;
-  font-size: 27px;
-  color: #514839;
-}
-
-header p {
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-top: 9px;
-  color: #A18B65;
+.logo {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 nav {
@@ -69,7 +61,7 @@ nav a {
 }
 
 section {
-  padding: 65px 20px;
+  padding: 55px 20px;
   text-align: center;
 }
 
@@ -83,15 +75,6 @@ h2 {
 section p {
   color: #756B5D;
   line-height: 1.8;
-}
-
-.btn {
-  display: inline-block;
-  padding: 14px 28px;
-  background: #A18B65;
-  color: white;
-  text-decoration: none;
-  font-size: 12px;
 }
 
 .categories {
@@ -110,8 +93,36 @@ section p {
   border: 1px solid #DDD2BF;
 }
 
+#posters {
+  background: #F8F6F0;
+}
+
+.poster-slider {
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+}
+
+.poster-slider img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: opacity 0.5s ease;
+}
+
 #about {
   background: #EEE9DE;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  background: #A18B65;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  margin: 10px;
+  border-radius: 4px;
 }
 
 footer {
@@ -139,18 +150,17 @@ footer p {
 </head>
 
 <body>
+
 <header>
 <img src="IMG-20260911-WA0002.jpg"
 alt="ELEGANT BRAND Logo"
-style="width:100%; height:auto; display:block;">
-
-<h1>ELEGANT BRAND</h1>
-<p>WEAR ELEGANCE EVERYDAY</p>
+class="logo">
 </header>
 
 <nav>
 <a href="#home">HOME</a>
 <a href="#collections">COLLECTIONS</a>
+<a href="#posters">POSTERS</a>
 <a href="#about">ABOUT</a>
 <a href="#contact">CONTACT</a>
 </nav>
@@ -165,6 +175,7 @@ class="hero-banner">
 <section id="collections">
 <h2>OUR COLLECTIONS</h2>
 <p>Find your perfect style with Elegant Brand.</p>
+
 <div class="categories">
 <div class="category">Women's Wear</div>
 <div class="category">New Arrivals</div>
@@ -174,30 +185,65 @@ class="hero-banner">
 <section id="posters">
 <h2>OUR POSTERS</h2>
 
-<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px;">
-
-<img src="Shipping_20261008_213001_0000.png"
-alt="Shipping Poster"
-style="width:100%; max-width:420px; height:auto;">
-
-<img src="Fast delivery_20261008_212107_0000.png"
-alt="Fast Delivery Poster"
-style="width:100%; max-width:420px; height:auto;">
-
+<div class="poster-slider">
+<img
+id="posterSlide"
+src="Shipping_20261008_213001_0000.png"
+alt="Shipping Poster">
 </div>
 </section>
+
+<section id="about">
 <h2>ABOUT ELEGANT BRAND</h2>
-<p>Welcome to Elegant Brand – Wear Elegance Everyday.<br>
-Discover your style with us.</p>
+<p>
+Welcome to Elegant Brand – Wear Elegance Everyday.<br>
+Discover your style with us.
+</p>
 </section>
 
 <footer id="contact">
 <h2>CONTACT US</h2>
 <p>ELEGANT BRAND</p>
 <p>Wear Elegance Everyday</p>
+
+<a class="btn"
+href="https://wa.me/917995396395"
+target="_blank">
+ORDER ON WHATSAPP
+</a>
+
+<a class="btn"
+href="https://www.instagram.com/elegantbrand0914/"
+target="_blank">
+FOLLOW ON INSTAGRAM
+</a>
+
+<p>WhatsApp: +91 7995396395</p>
 <p>Thank you for visiting!</p>
 </footer>
 
+<script>
+const posterImages = [
+  "Shipping_20261008_213001_0000.png",
+  "Fast delivery_20261008_212107_0000.png"
+];
+
+let posterIndex = 0;
+
+setInterval(function() {
+  posterIndex = (posterIndex + 1) % posterImages.length;
+
+  const poster = document.getElementById("posterSlide");
+
+  poster.style.opacity = "0";
+
+  setTimeout(function() {
+    poster.src = posterImages[posterIndex];
+    poster.style.opacity = "1";
+  }, 500);
+
+}, 4000);
+</script>
+
 </body>
 </html>
-
