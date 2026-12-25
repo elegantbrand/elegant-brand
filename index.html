@@ -14,9 +14,7 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   font-family: Arial, sans-serif;
@@ -33,14 +31,13 @@ body {
 }
 
 /* HEADER */
-
 header {
   background: var(--black);
   text-align: center;
   padding: 15px;
 }
 
-  .logo {
+.logo {
   width: 75%;
   max-width: 750px;
   height: auto;
@@ -49,7 +46,6 @@ header {
 }
 
 /* NAVIGATION */
-
 nav {
   display: flex;
   justify-content: center;
@@ -79,7 +75,6 @@ nav a:hover {
 }
 
 /* HERO */
-
 .hero {
   width: 100%;
   padding: 20px;
@@ -95,7 +90,6 @@ nav a:hover {
 }
 
 /* COMMON SECTIONS */
-
 section {
   padding: 65px 20px;
   text-align: center;
@@ -115,7 +109,6 @@ section p {
 }
 
 /* COLLECTIONS */
-
 #collections {
   background: var(--cream);
   perspective: 1000px;
@@ -159,8 +152,45 @@ section p {
   letter-spacing: 2px;
 }
 
-/* POSTERS */
+/* 3D TRY-ON SECTION */
+#tryon {
+  background: linear-gradient(135deg, #17130e, #302416);
+  color: var(--light-gold);
+}
 
+#tryon h2 {
+  color: var(--gold);
+}
+
+#tryon p {
+  color: #e1d5bd;
+  max-width: 600px;
+  margin: 0 auto 20px;
+}
+
+.tryon-card {
+  max-width: 650px;
+  margin: 30px auto 0;
+  padding: 35px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #251e14, #0d0b08);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+}
+
+.tryon-icon {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.tryon-card h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  margin-bottom: 12px;
+  color: var(--light-gold);
+}
+
+/* POSTERS */
 #posters {
   background: var(--black);
 }
@@ -187,7 +217,6 @@ section p {
 }
 
 /* ABOUT */
-
 #about {
   background: linear-gradient(135deg, #f8f5ed, #e8dcc5);
 }
@@ -198,7 +227,6 @@ section p {
 }
 
 /* ORDER */
-
 #order {
   background: #17130e;
 }
@@ -211,8 +239,7 @@ section p {
   color: #e1d5bd;
 }
 
-/* 3D BUTTONS */
-
+/* BUTTONS */
 .btn {
   display: inline-block;
   padding: 15px 28px;
@@ -241,7 +268,6 @@ section p {
 }
 
 /* FOOTER */
-
 footer {
   background: #080706;
   color: var(--cream);
@@ -250,9 +276,7 @@ footer {
   border-top: 2px solid var(--gold);
 }
 
-footer h2 {
-  color: var(--gold);
-}
+footer h2 { color: var(--gold); }
 
 footer p {
   margin: 12px;
@@ -260,14 +284,9 @@ footer p {
 }
 
 /* ANIMATIONS */
-
 @keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
 .hero-banner {
@@ -275,37 +294,29 @@ footer p {
 }
 
 /* MOBILE */
-
 @media(max-width:600px) {
   nav {
     gap: 14px;
     padding: 15px 8px;
   }
 
-  nav a {
-    font-size: 10px;
-  }
+  nav a { font-size: 10px; }
 
-  section {
-    padding: 45px 15px;
-  }
+  section { padding: 45px 15px; }
 
-  h2 {
-    font-size: 22px;
-  }
+  h2 { font-size: 22px; }
 
   .category {
     width: 85%;
     max-width: 280px;
   }
 
-  .hero {
-    padding: 12px;
-  }
+  .hero { padding: 12px; }
+
+  .tryon-card { padding: 28px 15px; }
 }
 
 /* REDUCED MOTION */
-
 @media(prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
@@ -327,6 +338,7 @@ class="logo">
 <nav>
 <a href="#home">HOME</a>
 <a href="#collections">COLLECTIONS</a>
+<a href="#tryon">3D MODEL</a>
 <a href="#posters">POSTERS</a>
 <a href="#about">ABOUT</a>
 <a href="#order">ORDER NOW</a>
@@ -345,7 +357,6 @@ class="hero-banner">
 <p>Find your perfect style with Elegant Brand.</p>
 
 <div class="categories">
-
 <div class="category">
 <h3>Women's Wear</h3>
 <span>STYLE • ELEGANCE</span>
@@ -355,7 +366,28 @@ class="hero-banner">
 <h3>New Arrivals</h3>
 <span>NEW • EXCLUSIVE</span>
 </div>
+</div>
+</section>
 
+<!-- 3D MODEL -->
+<section id="tryon">
+<h2>VIRTUAL 3D EXPERIENCE</h2>
+<p>
+Explore our 3D fashion model. Rotate and zoom to see the outfit
+from different angles.
+</p>
+
+<div class="tryon-card">
+<div class="tryon-icon">✦</div>
+<h3>MAGENTA ELEGANCE</h3>
+<p>Discover the beauty of our 3D fashion model.</p>
+
+<a class="btn"
+href="https://www.meshy.ai/s/eL9qHq"
+target="_blank"
+rel="noopener noreferrer">
+VIEW 3D MODEL
+</a>
 </div>
 </section>
 
@@ -385,13 +417,15 @@ Discover your style with us.
 
 <a class="btn"
 href="https://docs.google.com/forms/d/e/1FAIpQLSeTVbGQtcLP5-7rIJ34VAxXdEoaRWZLz5oCDEjDUP3f856joQ/viewform?usp=header"
-target="_blank">
+target="_blank"
+rel="noopener noreferrer">
 ORDER NOW
 </a>
 
 <a class="btn"
 href="https://wa.me/917995396395"
-target="_blank">
+target="_blank"
+rel="noopener noreferrer">
 ORDER ON WHATSAPP
 </a>
 </section>
@@ -403,13 +437,15 @@ ORDER ON WHATSAPP
 
 <a class="btn"
 href="https://wa.me/917995396395"
-target="_blank">
+target="_blank"
+rel="noopener noreferrer">
 WHATSAPP
 </a>
 
 <a class="btn"
 href="https://www.instagram.com/elegantbrand0914/"
-target="_blank">
+target="_blank"
+rel="noopener noreferrer">
 FOLLOW ON INSTAGRAM
 </a>
 
@@ -429,7 +465,6 @@ setInterval(function() {
   posterIndex = (posterIndex + 1) % posterImages.length;
 
   const poster = document.getElementById("posterSlide");
-
   poster.style.opacity = "0";
 
   setTimeout(function() {
