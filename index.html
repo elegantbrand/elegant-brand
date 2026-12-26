@@ -64,6 +64,36 @@ p{line-height:1.7}
 .category h3{font-family:Georgia,serif;margin-bottom:10px}
 .category span{font-size:11px;letter-spacing:2px;color:#d5c19b}
 
+/* SHOP BY OCCASION */
+#occasion{background:linear-gradient(135deg,#f8f5ed,#eadcc2)}
+.occasion-intro{max-width:650px;margin:auto;color:#746957}
+.occasion-grid{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:17px;
+ max-width:1250px;
+ margin:35px auto 0
+}
+.occasion-card{
+ display:block;text-decoration:none;color:#211d17;
+ background:#fffdf8;border:1px solid #c9a45c;
+ border-radius:10px;overflow:hidden;
+ box-shadow:0 8px 22px #0002;
+ transition:transform .3s,box-shadow .3s
+}
+.occasion-card:hover{
+ transform:translateY(-6px);
+ box-shadow:0 14px 28px #0003
+}
+.occasion-card img{
+ width:100%;aspect-ratio:3/4;
+ object-fit:cover;display:block
+}
+.occasion-card h3{
+ font-family:Georgia,serif;color:#805e2d;
+ font-size:15px;padding:15px 5px
+}
+
 /* ONLINE SHOP */
 #shop{background:#eee5d5}
 .intro{max-width:650px;margin:auto;color:#746957}
@@ -128,7 +158,6 @@ select{
 
 /* LOYALTY */
 #loyalty{background:#eee5d5}
-
 .loyalty-card{
  max-width:520px;margin:25px auto;
  background:linear-gradient(135deg,#17130e,#352818);
@@ -139,29 +168,17 @@ select{
 .loyalty-card h3{
  font-family:Georgia,serif;color:var(--gold);letter-spacing:2px
 }
-
 .stamps{
- display:grid;
- grid-template-columns:repeat(6,1fr);
+ display:grid;grid-template-columns:repeat(6,1fr);
  gap:10px;margin:25px 0
 }
 .stamp{
- width:48px;height:48px;
- border:1px dashed var(--gold);
- border-radius:50%;
- display:flex;align-items:center;justify-content:center;
- margin:auto;overflow:hidden;
- background:#211b12
+ width:48px;height:48px;border:1px dashed var(--gold);
+ border-radius:50%;display:flex;align-items:center;
+ justify-content:center;margin:auto;overflow:hidden;background:#211b12
 }
-.stamp img{
- width:75%;height:75%;
- object-fit:contain;border-radius:50%
-}
-.stamp.filled{
- background:var(--gold);
- border:1px solid #f5dfae
-}
-
+.stamp img{width:75%;height:75%;object-fit:contain;border-radius:50%}
+.stamp.filled{background:var(--gold);border:1px solid #f5dfae}
 .loyalty-card p{font-size:13px;color:#ead7ad}
 #customerQR{
  background:white;padding:10px;border-radius:7px;
@@ -193,7 +210,6 @@ select{
 #order{background:#17130e}
 #order h2{color:var(--gold)}
 #order p{color:#e1d5bd}
-
 footer{
  background:#080706;color:var(--cream);
  text-align:center;padding:40px 20px;border-top:2px solid var(--gold)
@@ -202,6 +218,9 @@ footer h2{color:var(--gold)}
 footer p{margin:10px;color:#e8dcc5}
 footer a{color:var(--light)}
 
+@media(max-width:900px){
+ .occasion-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:600px){
  nav{gap:12px;padding:14px 6px}
  nav a{font-size:9px}
@@ -211,12 +230,12 @@ footer a{color:var(--light)}
  .hero{padding:10px}
  .stamp{width:40px;height:40px}
  .stamps{gap:5px}
+ .occasion-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .occasion-card h3{font-size:13px;padding:12px 4px}
 }
-
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{
-  animation:none!important;
-  scroll-behavior:auto!important;
+  animation:none!important;scroll-behavior:auto!important;
   transition:none!important
  }
 }
@@ -232,6 +251,7 @@ footer a{color:var(--light)}
 <nav>
 <a href="#home">HOME</a>
 <a href="#collections">COLLECTIONS</a>
+<a href="#occasion">SHOP BY OCCASION</a>
 <a href="#shop">SHOP</a>
 <a href="#tryon">3D MODEL</a>
 <a href="#loyalty">LOYALTY</a>
@@ -261,6 +281,66 @@ footer a{color:var(--light)}
 <h3>Festive Collection</h3>
 <span>BEAUTY • TRADITION</span>
 </div>
+</div>
+</section>
+
+<!-- SHOP BY OCCASION -->
+<section id="occasion">
+<h2>SHOP BY OCCASION</h2>
+<p class="occasion-intro">Find the perfect outfit for every special moment.</p>
+
+<div class="occasion-grid">
+
+<a class="occasion-card" href="#shop">
+<img src="image-1.png" alt="Festival Collection">
+<h3>Festival Collection</h3>
+</a>
+
+<a class="occasion-card" href="#shop">
+<img src="image-2.png" alt="Birthday Collection">
+<h3>Birthday Collection</h3>
+</a>
+
+<a class="occasion-card" href="#shop">
+<img src="image-3.png" alt="Party Wear">
+<h3>Party Wear</h3>
+</a>
+
+<a class="occasion-card" href="#shop">
+<img src="image-4.png" alt="Wedding Collection">
+<h3>Wedding Collection</h3>
+</a>
+
+<a class="occasion-card" href="#shop">
+<img src="image-5.png" alt="Engagement Collection">
+<h3>Engagement Collection</h3>
+</a>
+
+<a class="occasion-card" href="#shop">
+<img src="image-6.png" alt="Daily Wear">
+<h3>Daily Wear</h3>
+</a>
+
+<a class="occasion-card" href="#shop">
+<img src="image-7.png" alt="Office Wear">
+<h3>Office Wear</h3>
+</a>
+
+<a class="occasion-card" href="#shop">
+<img src="image-8.png" alt="College Wear">
+<h3>College Wear</h3>
+</a>
+
+<a class="occasion-card" href="#shop">
+<img src="image-9.png" alt="Travel and Vacation">
+<h3>Travel &amp; Vacation</h3>
+</a>
+
+<a class="occasion-card" href="#shop">
+<img src="image-10.png" alt="Family Functions">
+<h3>Family Functions</h3>
+</a>
+
 </div>
 </section>
 
@@ -386,6 +466,7 @@ footer a{color:var(--light)}
 </div>
 </section>
 
+<!-- POSTERS -->
 <section id="posters">
 <h2>OUR POSTERS</h2>
 <div class="poster-slider">
@@ -393,11 +474,13 @@ footer a{color:var(--light)}
 </div>
 </section>
 
+<!-- ABOUT -->
 <section id="about">
 <h2>ABOUT ELEGANT BRAND</h2>
 <p>Welcome to Elegant Brand – Wear Elegance Everyday.<br>Discover your style with us. Explore fashion, elegance and beautiful collections from the comfort of your home.</p>
 </section>
 
+<!-- ORDER -->
 <section id="order">
 <h2>PLACE YOUR ORDER</h2>
 <p>Choose your order method below.</p>
@@ -405,6 +488,7 @@ footer a{color:var(--light)}
 <a class="btn" href="https://wa.me/917995396395" target="_blank" rel="noopener noreferrer">ORDER ON WHATSAPP</a>
 </section>
 
+<!-- FOOTER -->
 <footer id="contact">
 <h2>CONTACT US</h2>
 <p>ELEGANT BRAND</p>
@@ -460,14 +544,15 @@ function checkoutCart(){
   return;
  }
 
- let message="Hello ELEGANT BRAND! I want to order:%0A";
+ let message="Hello ELEGANT BRAND! I want to order:\n";
 
  cart.forEach((item,index)=>{
-  message+=(index+1)+". "+encodeURIComponent(item.name)+" - "+encodeURIComponent(item.color)+" - Size "+item.size+"%0A";
+  message+=(index+1)+". "+item.name+" - "+item.color+" - Size "+item.size+"\n";
  });
 
  message+="Please share the price and availability.";
- window.open("https://wa.me/917995396395?text="+message,"_blank");
+
+ window.open("https://wa.me/917995396395?text="+encodeURIComponent(message),"_blank");
 }
 
 // CUSTOMER DEMO QR
@@ -488,7 +573,7 @@ if(window.QRCode){
  });
 }
 
-// SIX STAMPS AND SELECTED WOMEN'S DRESS REWARD
+// SIX STAMPS
 let stamps=Number(localStorage.getItem("elegantDemoStamps")||0);
 stamps=Math.max(0,Math.min(6,stamps));
 
