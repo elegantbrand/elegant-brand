@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ELEGANT BRAND - Wear Elegance Everyday. Discover traditional, festive, party, and everyday women's fashion collections and order directly via WhatsApp.">
 <title>ELEGANT BRAND | Wear Elegance Everyday</title>
 
 <style>
@@ -18,18 +18,23 @@ body{font-family:Arial,sans-serif;background:#f8f5ed;color:#211d17;overflow-x:hi
  --light:#ead7ad;
 }
 
+.sr-only{
+ position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+ overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0
+}
+
 header{background:var(--black);text-align:center;padding:15px}
 .logo{width:75%;max-width:750px;height:auto;display:block;margin:auto}
 
 nav{
  display:flex;justify-content:center;align-items:center;
- flex-wrap:wrap;gap:20px;padding:17px 10px;
+ flex-wrap:wrap;gap:18px;padding:15px 10px;
  background:#1b1711;border-top:1px solid var(--gold);
  border-bottom:1px solid var(--gold);
  position:sticky;top:0;z-index:100
 }
-nav a{text-decoration:none;color:var(--light);font-size:11px;letter-spacing:1px}
-nav a:hover{color:white}
+nav a{text-decoration:none;color:var(--light);font-size:12px;letter-spacing:1px;padding:4px 2px}
+nav a:hover,nav a:focus-visible{color:white}
 
 section{padding:60px 20px;text-align:center}
 h2{font-family:Georgia,serif;letter-spacing:2px;margin-bottom:18px;color:#9c783d;font-size:26px}
@@ -43,9 +48,10 @@ p{line-height:1.7}
  background:linear-gradient(145deg,#e4c27d,#997338);
  color:#17120b;text-decoration:none;font-size:12px;
  font-weight:bold;letter-spacing:1px;margin:9px 5px;
- border-radius:5px;border:1px solid #f3dba8;cursor:pointer
+ border-radius:5px;border:1px solid #f3dba8;cursor:pointer;
+ transition:transform .2s,filter .2s
 }
-.btn:hover{transform:translateY(-2px)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
 
 .dark{background:linear-gradient(135deg,#17130e,#302416);color:var(--light)}
 .dark h2{color:var(--gold)}
@@ -118,18 +124,31 @@ p{line-height:1.7}
 select{
  width:100%;padding:10px;margin-top:10px;
  border:1px solid #c9a45c;border-radius:5px;
- background:white;color:#211d17
+ background:white;color:#211d17;font-size:14px
 }
 .product-info button{width:100%;margin:12px 0 0}
 .price{font-weight:bold;color:#805e2d;margin-top:8px;font-size:13px}
+.cart-feedback{
+ min-height:22px;margin-top:18px;font-size:14px;
+ font-weight:bold;color:#3d6b2d
+}
 
 .cart-box{
- max-width:650px;margin:35px auto 0;
+ max-width:650px;margin:20px auto 0;
  background:#17130e;color:#f8f5ed;padding:25px;
  border:1px solid var(--gold);border-radius:12px;text-align:left
 }
 .cart-box h3{color:var(--gold);margin-bottom:12px}
-#cartItems{padding-left:20px;line-height:2}
+#cartItems{list-style:none;padding-left:0;line-height:1.8}
+#cartItems li{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;padding:6px 0;border-bottom:1px solid #352c20;font-size:14px
+}
+.remove-item{
+ background:transparent;border:1px solid #c9a45c;color:#ead7ad;
+ border-radius:4px;padding:2px 8px;cursor:pointer;font-size:12px
+}
+.remove-item:hover{background:#c9a45c;color:#17120b}
 #cartEmpty{color:#d4c6ad;font-size:14px}
 .cart-actions{text-align:center;margin-top:15px}
 
@@ -168,8 +187,12 @@ select{
  border-radius:50%;display:flex;align-items:center;
  justify-content:center;margin:auto;overflow:hidden;background:#211b12
 }
-.stamp img{width:75%;height:75%;object-fit:contain;border-radius:50%}
+.stamp img{
+ width:75%;height:75%;object-fit:contain;border-radius:50%;
+ opacity:0.2;filter:grayscale(100%);transition:opacity .3s,filter .3s
+}
 .stamp.filled{background:var(--gold);border:1px solid #f5dfae}
+.stamp.filled img{opacity:1;filter:none}
 .loyalty-card p{font-size:13px;color:#ead7ad}
 #customerQR{
  background:white;padding:10px;border-radius:7px;
@@ -178,11 +201,16 @@ select{
 #customerQR img{display:block}
 .small-note{font-size:11px!important;color:#c9b99c!important;margin-top:12px}
 
-.scanner-box{
- max-width:520px;margin:25px auto;padding:25px;
- background:#fffdf8;border:1px solid var(--gold);border-radius:12px
+.staff-details{
+ max-width:520px;margin:25px auto;background:#fffdf8;
+ border:1px solid var(--gold);border-radius:12px;padding:15px 20px
 }
-.scanner-box h3{color:#805e2d;margin-bottom:12px}
+.staff-details summary{
+ cursor:pointer;font-weight:bold;color:#805e2d;
+ font-size:14px;letter-spacing:1px;list-style:none
+}
+.scanner-box{padding-top:15px}
+.scanner-box p{font-size:13px;color:#65502f;margin-bottom:10px}
 #reader{width:100%;max-width:350px;margin:15px auto}
 #scanResult{font-size:13px;color:#65502f;margin-top:12px;overflow-wrap:anywhere}
 
@@ -213,8 +241,8 @@ footer a{color:var(--light)}
  .collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:600px){
- nav{gap:12px;padding:14px 6px}
- nav a{font-size:9px}
+ nav{gap:10px 14px;padding:12px 8px}
+ nav a{font-size:11px;padding:4px 2px}
  section{padding:42px 13px}
  h2{font-size:22px}
  .product{width:100%;max-width:320px}
@@ -236,6 +264,7 @@ footer a{color:var(--light)}
 <body>
 
 <header>
+<h1 class="sr-only">ELEGANT BRAND - Wear Elegance Everyday</h1>
 <img src="IMG-20260911-WA0002.jpg" alt="ELEGANT BRAND Logo" class="logo">
 </header>
 
@@ -255,7 +284,7 @@ footer a{color:var(--light)}
 <img src="file_000000000aa092089aec67a3d17546ea.png" alt="Elegant Brand Banner" class="hero-banner">
 </section>
 
-<!-- ONE COMBINED COLLECTIONS SECTION -->
+<!-- COLLECTIONS SECTION -->
 <section id="collections">
 <h2>SHOP OUR COLLECTIONS</h2>
 <p class="collection-intro">Find the perfect outfit for every style and special moment.</p>
@@ -263,52 +292,52 @@ footer a{color:var(--light)}
 <div class="collection-grid">
 
 <a class="collection-card" href="#shop">
-<img src="image-11.png" alt="Birthday">
+<img src="image-11.png" alt="Birthday" loading="lazy">
 <h3>Birthday</h3>
 </a>
 
 <a class="collection-card" href="#shop">
-<img src="image-12.png" alt="Daily Wear">
+<img src="image-12.png" alt="Daily Wear" loading="lazy">
 <h3>Daily Wear</h3>
 </a>
 
 <a class="collection-card" href="#shop">
-<img src="image-13.png" alt="Family Functions">
+<img src="image-13.png" alt="Family Functions" loading="lazy">
 <h3>Family Functions</h3>
 </a>
 
 <a class="collection-card" href="#shop">
-<img src="image-14.png" alt="College Wear">
+<img src="image-14.png" alt="College Wear" loading="lazy">
 <h3>College Wear</h3>
 </a>
 
 <a class="collection-card" href="#shop">
-<img src="image-15.png" alt="Party Wear">
+<img src="image-15.png" alt="Party Wear" loading="lazy">
 <h3>Party Wear</h3>
 </a>
 
 <a class="collection-card" href="#shop">
-<img src="image-18.png" alt="Engagement Collections">
+<img src="image-18.png" alt="Engagement Collections" loading="lazy">
 <h3>Engagement Collections</h3>
 </a>
 
 <a class="collection-card" href="#shop">
-<img src="image-19.png" alt="Wedding Collections">
+<img src="image-19.png" alt="Wedding Collections" loading="lazy">
 <h3>Wedding Collections</h3>
 </a>
 
 <a class="collection-card" href="#shop">
-<img src="image-20.png" alt="Travel and Vacation">
+<img src="image-20.png" alt="Travel and Vacation" loading="lazy">
 <h3>Travel &amp; Vacation</h3>
 </a>
 
 <a class="collection-card" href="#shop">
-<img src="image-21.png" alt="Office Wear">
+<img src="image-21.png" alt="Office Wear" loading="lazy">
 <h3>Office Wear</h3>
 </a>
 
 <a class="collection-card" href="#shop">
-<img src="image-23.png" alt="Festival Collections">
+<img src="image-23.png" alt="Festival Collections" loading="lazy">
 <h3>Festival Collections</h3>
 </a>
 
@@ -317,7 +346,7 @@ footer a{color:var(--light)}
 
 <!-- ONLINE SHOP -->
 <section id="shop">
-<h2>SHOP OUR COLLECTION</h2>
+<h2>FEATURED OUTFITS</h2>
 <p class="intro">Discover your favourite look. Select a style, colour and size to add it to your shopping cart.</p>
 
 <div class="products">
@@ -328,10 +357,10 @@ footer a{color:var(--light)}
 <h3>Magenta Elegance</h3>
 <p>Elegant traditional outfit</p>
 <div class="price">Price: Contact us</div>
-<select id="color1">
+<select id="color1" aria-label="Magenta Elegance Colour">
 <option>Magenta</option><option>Maroon</option><option>Black</option><option>Green</option>
 </select>
-<select id="size1">
+<select id="size1" aria-label="Magenta Elegance Size">
 <option value="">Select Size</option>
 <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
 </select>
@@ -345,10 +374,10 @@ footer a{color:var(--light)}
 <h3>Classic Elegance</h3>
 <p>Beautiful everyday style</p>
 <div class="price">Price: Contact us</div>
-<select id="color2">
+<select id="color2" aria-label="Classic Elegance Colour">
 <option>Cream</option><option>Pink</option><option>Blue</option><option>Black</option>
 </select>
-<select id="size2">
+<select id="size2" aria-label="Classic Elegance Size">
 <option value="">Select Size</option>
 <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
 </select>
@@ -362,10 +391,10 @@ footer a{color:var(--light)}
 <h3>Festive Royal</h3>
 <p>Special occasion collection</p>
 <div class="price">Price: Contact us</div>
-<select id="color3">
+<select id="color3" aria-label="Festive Royal Colour">
 <option>Navy Blue</option><option>Maroon</option><option>Gold</option><option>Green</option>
 </select>
-<select id="size3">
+<select id="size3" aria-label="Festive Royal Size">
 <option value="">Select Size</option>
 <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
 </select>
@@ -374,6 +403,8 @@ footer a{color:var(--light)}
 </div>
 
 </div>
+
+<p id="cartFeedback" class="cart-feedback" aria-live="polite"></p>
 
 <div class="cart-box">
 <h3>YOUR SHOPPING CART</h3>
@@ -426,22 +457,28 @@ footer a{color:var(--light)}
 <p class="small-note">Demo loyalty card: stamps are stored only in this browser. It is not connected to a live store account.</p>
 </div>
 
+<details class="staff-details">
+<summary>STAFF TOOLS &amp; QR SCANNER (DEMO)</summary>
 <div class="scanner-box">
-<h3>STAFF QR SCANNER</h3>
-<p>Use a camera to read a customer's loyalty QR code.</p>
+<p>Use a camera to read a customer's loyalty QR code or test stamps in demo mode.</p>
 <button class="btn" onclick="startScanner()">START QR SCANNER</button>
-<button class="btn" onclick="stopScanner()">STOP SCANNER</button>
+<button class="btn" onclick="stopScanner(false)">STOP SCANNER</button>
 <div id="reader"></div>
 <p id="scanResult">Scanner not started.</p>
+<div style="margin-top:12px">
+<button class="btn" onclick="addDemoStamp()">+1 DEMO STAMP</button>
+<button class="btn" onclick="resetDemoStamps()">RESET STAMPS</button>
+</div>
 <p class="small-note">QR reading demo only. Live stamp verification and customer-wide updates require a secure staff login and database.</p>
 </div>
+</details>
 </section>
 
 <!-- POSTERS -->
 <section id="posters">
 <h2>OUR POSTERS</h2>
 <div class="poster-slider">
-<img id="posterSlide" src="Shipping_20261008_213001_0000.png" alt="Shipping Poster">
+<img id="posterSlide" src="Shipping_20261008_213001_0000.png" alt="Shipping Poster" loading="lazy">
 </div>
 </section>
 
@@ -471,11 +508,34 @@ footer a{color:var(--light)}
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
 <script>
+// SAFE LOCALSTORAGE HELPERS
+function getStore(key, fallback){
+ try{
+  const val=localStorage.getItem(key);
+  return val!==null?val:fallback;
+ }catch(e){return fallback;}
+}
+function setStore(key, val){
+ try{localStorage.setItem(key, val);}catch(e){}
+}
+
 // SHOPPING CART
 let cart=[];
+try{
+ cart=JSON.parse(getStore("elegantCart","[]"))||[];
+}catch(e){cart=[];}
+
+let feedbackTimer=null;
+
+function showCartMessage(msg){
+ const el=document.getElementById("cartFeedback");
+ el.textContent=msg;
+ clearTimeout(feedbackTimer);
+ feedbackTimer=setTimeout(()=>{el.textContent="";},2500);
+}
 
 function addToCart(name,colorId,sizeId){
  const color=document.getElementById(colorId).value;
@@ -487,6 +547,14 @@ function addToCart(name,colorId,sizeId){
  }
 
  cart.push({name,color,size});
+ setStore("elegantCart",JSON.stringify(cart));
+ updateCart();
+ showCartMessage("Added "+name+" ("+color+", Size "+size+") to cart!");
+}
+
+function removeFromCart(index){
+ cart.splice(index,1);
+ setStore("elegantCart",JSON.stringify(cart));
  updateCart();
 }
 
@@ -499,13 +567,25 @@ function updateCart(){
 
  cart.forEach((item,index)=>{
   const li=document.createElement("li");
-  li.textContent=(index+1)+". "+item.name+" | "+item.color+" | Size "+item.size;
+
+  const textSpan=document.createElement("span");
+  textSpan.textContent=(index+1)+". "+item.name+" | "+item.color+" | Size "+item.size;
+
+  const delBtn=document.createElement("button");
+  delBtn.className="remove-item";
+  delBtn.type="button";
+  delBtn.textContent="Remove";
+  delBtn.onclick=()=>removeFromCart(index);
+
+  li.appendChild(textSpan);
+  li.appendChild(delBtn);
   list.appendChild(li);
  });
 }
 
 function clearCart(){
  cart=[];
+ setStore("elegantCart","[]");
  updateCart();
 }
 
@@ -523,15 +603,21 @@ function checkoutCart(){
 
  message+="Please share the price and availability.";
 
- window.open("https://wa.me/917995396395?text="+encodeURIComponent(message),"_blank");
+ window.open(
+  "https://wa.me/917995396395?text="+encodeURIComponent(message),
+  "_blank",
+  "noopener,noreferrer"
+ );
 }
 
+updateCart();
+
 // CUSTOMER DEMO QR
-let customerId=localStorage.getItem("elegantCustomerId");
+let customerId=getStore("elegantCustomerId","");
 
 if(!customerId){
  customerId="EB-"+Math.random().toString(36).substring(2,10).toUpperCase();
- localStorage.setItem("elegantCustomerId",customerId);
+ setStore("elegantCustomerId",customerId);
 }
 
 document.getElementById("customerId").textContent="Customer ID: "+customerId;
@@ -545,14 +631,14 @@ if(window.QRCode){
 }
 
 // SIX STAMPS
-let stamps=Number(localStorage.getItem("elegantDemoStamps")||0);
-stamps=Math.max(0,Math.min(6,stamps));
+let stamps=Number(getStore("elegantDemoStamps","0"));
+stamps=Math.max(0,Math.min(6,isNaN(stamps)?0:stamps));
 
 function showStamps(){
  const slots=document.querySelectorAll("#stampSlots .stamp");
 
  slots.forEach((slot,index)=>{
-  slot.innerHTML='<img src="IMG-20260911-WA0002.jpg" alt="Elegant Brand Logo">';
+  slot.innerHTML='<img src="IMG-20260911-WA0002.jpg" alt="Elegant Brand Stamp">';
 
   if(index<stamps){
    slot.classList.add("filled");
@@ -568,6 +654,20 @@ function showStamps(){
   stamps>=6
   ? "REWARD UNLOCKED! 1 FREE SELECTED WOMEN'S DRESS"
   : "Collect "+(6-stamps)+" more stamps to unlock your reward.";
+}
+
+function addDemoStamp(){
+ if(stamps<6){
+  stamps++;
+  setStore("elegantDemoStamps",String(stamps));
+  showStamps();
+ }
+}
+
+function resetDemoStamps(){
+ stamps=0;
+ setStore("elegantDemoStamps","0");
+ showStamps();
 }
 
 showStamps();
@@ -593,7 +693,7 @@ async function startScanner(){
    (decodedText)=>{
     document.getElementById("scanResult").textContent=
      "QR detected: "+decodedText;
-    stopScanner();
+    stopScanner(true);
    },
    ()=>{}
   );
@@ -608,7 +708,7 @@ async function startScanner(){
  }
 }
 
-async function stopScanner(){
+async function stopScanner(isAutoStop){
  if(scanner){
   try{
    await scanner.stop();
@@ -616,12 +716,15 @@ async function stopScanner(){
   }catch(error){}
   scanner=null;
  }
+ if(!isAutoStop){
+  document.getElementById("scanResult").textContent="Scanner stopped.";
+ }
 }
 
 // POSTER SLIDER
 const posterImages=[
- "Shipping_20261008_213001_0000.png",
- "Fast delivery_20261008_212107_0000.png"
+ {src:"Shipping_20261008_213001_0000.png",alt:"Shipping Poster"},
+ {src:"Fast delivery_20261008_212107_0000.png",alt:"Fast Delivery Poster"}
 ];
 
 let posterIndex=0;
@@ -633,7 +736,8 @@ setInterval(()=>{
  poster.style.opacity="0";
 
  setTimeout(()=>{
-  poster.src=posterImages[posterIndex];
+  poster.src=posterImages[posterIndex].src;
+  poster.alt=posterImages[posterIndex].alt;
   poster.style.opacity="1";
  },500);
 
