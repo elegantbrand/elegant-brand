@@ -1,502 +1,568 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080706">
-<title>Elegant Brand | The Runway</title>
-
-<style>
-:root{
---gold:#d9b76a;
---gold-light:#f7e4ad;
---ink:#080706;
---muted:#b9ad98;
-}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-
-body{
-margin:0;
-background:var(--ink);
-color:#fff;
-font-family:Georgia,'Times New Roman',serif;
-overflow-x:hidden;
-}
-
-.topbar{
-position:absolute;
-z-index:10;
-top:0;
-left:0;
-width:100%;
-padding:25px 7%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-border-bottom:1px solid #d9b76a33;
-background:linear-gradient(#080706c9,transparent);
-}
-
-.brand{
-font-size:clamp(18px,2.3vw,27px);
-letter-spacing:.22em;
-color:var(--gold-light);
-text-transform:uppercase;
-}
-
-.brand small{
-display:block;
-font:9px Arial,sans-serif;
-letter-spacing:.48em;
-text-align:center;
-margin-top:6px;
-color:#c5b58d;
-}
-
-.nav-note{
-font:10px Arial,sans-serif;
-letter-spacing:.3em;
-text-transform:uppercase;
-color:#d5c7a8;
-}
-
-.hero{
-min-height:100svh;
-position:relative;
-display:grid;
-place-items:center;
-isolation:isolate;
-overflow:hidden;
-background:radial-gradient(ellipse at 50% 24%,#57452a 0,#211a12 27%,#0a0908 65%);
-}
-
-.ambient{
-position:absolute;
-inset:0;
-z-index:-2;
-background:
-radial-gradient(ellipse at 50% 20%,#b38b4b24,transparent 45%),
-linear-gradient(90deg,#000 0%,transparent 28%,transparent 72%,#000 100%);
-}
-
-.beam{
-position:absolute;
-top:-12%;
-width:18vw;
-height:78vh;
-opacity:.28;
-filter:blur(17px);
-transform-origin:top;
-background:linear-gradient(180deg,#fff2c7aa,transparent 80%);
-clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);
-animation:beam 5s ease-in-out infinite alternate;
-}
-
-.b1{left:17%;animation-delay:-1s}
-.b2{left:41%;width:22vw;opacity:.4}
-.b3{right:16%;animation-delay:-2s}
-
-@keyframes beam{
-to{transform:translateX(18px) rotate(3deg);opacity:.17}
-}
-
-.stage{
-position:relative;
-width:min(100%,1120px);
-height:min(78svh,720px);
-margin-top:70px;
-perspective:1000px;
-display:flex;
-align-items:center;
-justify-content:center;
-}
-
-.backwall{
-position:absolute;
-top:0;
-left:13%;
-right:13%;
-height:66%;
-border-left:1px solid #b9954a55;
-border-right:1px solid #b9954a55;
-background:linear-gradient(90deg,#050505,#19150f 48%,#050505);
-box-shadow:inset 0 0 100px #000;
-z-index:-1;
-}
-
-.backwall:before,.backwall:after{
-content:'';
-position:absolute;
-top:0;
-bottom:0;
-width:12%;
-background:repeating-linear-gradient(90deg,#000 0 5px,#211b12 6px 9px);
-}
-
-.backwall:before{left:-13%}
-.backwall:after{right:-13%}
-
-.video-frame{
-position:relative;
-width:min(58vw,620px);
-height:min(61svh,490px);
-border:1px solid #c9a65d88;
-padding:5px;
-background:#090807;
-box-shadow:0 0 35px #d9b76a22,0 25px 90px #000;
-transform:translateY(-5px);
-transition:transform .25s ease;
-}
-
-.video-frame video{
-width:100%;
-height:100%;
-object-fit:cover;
-display:block;
-background:#100d09;
-}
-
-.frame-glow{
-position:absolute;
-inset:-1px;
-pointer-events:none;
-border:1px solid #f4d99a55;
-box-shadow:inset 0 0 25px #d9b76a12;
-}
-
-.runway{
-position:absolute;
-bottom:-10%;
-left:50%;
-width:85%;
-height:36%;
-transform:translateX(-50%) rotateX(67deg);
-transform-origin:top center;
-background:linear-gradient(180deg,#28231a 0%,#090807 70%);
-border-left:2px solid var(--gold);
-border-right:2px solid var(--gold);
-box-shadow:0 0 35px #d9b76a22;
-z-index:-1;
-}
-
-.runway:before{
-content:'';
-position:absolute;
-top:0;
-left:0;
-right:0;
-height:2px;
-background:var(--gold);
-box-shadow:0 0 16px var(--gold);
-}
-
-.runway:after{
-content:'';
-position:absolute;
-inset:0;
-background:repeating-linear-gradient(0deg,transparent 0 38px,#d9b76a0b 39px 40px);
-}
-
-.light{
-position:absolute;
-top:8%;
-width:8px;
-height:8px;
-border-radius:50%;
-background:#fff2c6;
-box-shadow:0 0 9px 4px #f5d58a,0 0 60px 24px #d9b76a44;
-}
-
-.l1{left:22%}
-.l2{left:49%}
-.l3{right:22%}
-
-.hero-copy{
-position:absolute;
-bottom:6%;
-left:0;
-right:0;
-text-align:center;
-z-index:3;
-text-shadow:0 2px 12px #000;
-}
-
-.eyebrow{
-font:10px Arial,sans-serif;
-letter-spacing:.48em;
-color:var(--gold);
-text-transform:uppercase;
-}
-
-.hero-copy h1{
-font-size:clamp(26px,5vw,56px);
-font-weight:400;
-letter-spacing:.18em;
-margin:12px 0 8px;
-text-transform:uppercase;
-}
-
-.hero-copy p{
-font:10px Arial,sans-serif;
-letter-spacing:.32em;
-color:#d1c3a6;
-text-transform:uppercase;
-margin:0;
-}
-
-.controls{
-position:absolute;
-z-index:5;
-right:7%;
-bottom:8%;
-display:flex;
-gap:10px;
-}
-
-.control{
-border:1px solid #c5a45d88;
-color:var(--gold-light);
-background:#080706b8;
-padding:11px 16px;
-font:10px Arial,sans-serif;
-letter-spacing:.18em;
-text-transform:uppercase;
-cursor:pointer;
-transition:.25s;
-}
-
-.control:hover{
-background:var(--gold);
-color:#100d08;
-}
-
-.intro{
-padding:70px 8% 85px;
-text-align:center;
-background:linear-gradient(#090807,#100d09);
-}
-
-.intro h2{
-font-weight:400;
-letter-spacing:.18em;
-text-transform:uppercase;
-color:var(--gold-light);
-font-size:clamp(22px,3vw,34px);
-}
-
-.intro p{
-max-width:620px;
-margin:18px auto 0;
-color:var(--muted);
-font:12px/2 Arial,sans-serif;
-letter-spacing:.08em;
-}
-
-.line{
-width:65px;
-height:1px;
-background:var(--gold);
-margin:25px auto;
-}
-
-footer{
-border-top:1px solid #d9b76a33;
-padding:22px;
-text-align:center;
-color:#8e8065;
-font:9px Arial,sans-serif;
-letter-spacing:.3em;
-text-transform:uppercase;
-}
-
-@media(max-width:650px){
-
-.topbar{padding:20px 5%}
-.nav-note{font-size:8px}
-
-.stage{
-height:72svh;
-margin-top:40px;
-}
-
-.video-frame{
-width:83vw;
-height:52svh;
-}
-
-.backwall{
-left:4%;
-right:4%;
-height:62%;
-}
-
-.runway{
-width:100%;
-bottom:0;
-height:28%;
-}
-
-.hero-copy{bottom:10%}
-
-.controls{
-right:0;
-left:0;
-bottom:2%;
-justify-content:center;
-}
-
-.control{
-padding:10px 12px;
-font-size:9px;
-}
-
-.light{top:10%}
-
-.hero-copy h1{letter-spacing:.12em}
-
-}
-
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{
-animation:none!important;
-scroll-behavior:auto!important;
-transition:none!important;
-}
-}
-</style>
-</head>
-
-<body>
-
-<header class="topbar">
-<div class="brand">
-Elegant Brand
-<small>Where elegance begins</small>
-</div>
-<div class="nav-note">The fashion experience · Est. 2026</div>
-</header>
-
-<main>
-
-<section class="hero" aria-label="Elegant Brand fashion runway">
-
-<div class="ambient"></div>
-<div class="beam b1"></div>
-<div class="beam b2"></div>
-<div class="beam b3"></div>
-
-<div class="stage" id="stage">
-
-<div class="backwall"></div>
-
-<span class="light l1"></span>
-<span class="light l2"></span>
-<span class="light l3"></span>
-
-<div class="video-frame" id="videoFrame">
-
-<video
-id="runwayVideo"
-autoplay
-muted
-loop
-playsinline
-preload="metadata"
->
-<source src="VID-20261230-WA0013.mp4" type="video/mp4">
-Your browser does not support video.
-</video>
-
-<div class="frame-glow"></div>
-
-</div>
-
-<div class="runway"></div>
-
-</div>
-
-<div class="hero-copy">
-<div class="eyebrow">A celebration of timeless style</div>
-<h1>Walk in elegance</h1>
-<p>Discover the beauty of every detail</p>
-</div>
-
-<div class="controls">
-<button class="control" id="playBtn" type="button">Pause show</button>
-<button class="control" id="soundBtn" type="button">Sound off</button>
-</div>
-
-</section>
-
-<section class="intro">
-
-<div class="eyebrow">The signature collection</div>
-<div class="line"></div>
-
-<h2>Elegance in every step</h2>
-
-<p>
-Beautiful silhouettes. Thoughtful details. A timeless expression of style.
-Welcome to the world of Elegant Brand, where every look tells its own story.
-</p>
-
-</section>
-
-</main>
-
-<footer>
-© <span id="year"></span> Elegant Brand · Made to make an impression
-</footer>
-
-<script>
-
-const video=document.getElementById('runwayVideo');
-const playBtn=document.getElementById('playBtn');
-const soundBtn=document.getElementById('soundBtn');
-const frame=document.getElementById('videoFrame');
-const stage=document.getElementById('stage');
-
-playBtn.addEventListener('click',()=>{
-if(video.paused){
-video.play();
-playBtn.textContent='Pause show';
-}else{
-video.pause();
-playBtn.textContent='Play show';
-}
-});
-
-soundBtn.addEventListener('click',()=>{
-video.muted=!video.muted;
-soundBtn.textContent=video.muted?'Sound off':'Sound on';
-});
-
-if(window.matchMedia('(min-width: 700px) and (pointer:fine)').matches){
-
-stage.addEventListener('pointermove',e=>{
-const r=stage.getBoundingClientRect();
-const x=(e.clientX-r.left)/r.width-.5;
-const y=(e.clientY-r.top)/r.height-.5;
-
-frame.style.transform=
-`translate(${x*9}px, ${y*7-5}px) rotateY(${x*2}deg) rotateX(${-y*1.5}deg)`;
-});
-
-stage.addEventListener('pointerleave',()=>{
-frame.style.transform='translateY(-5px)';
-});
-
-}
-
-document.getElementById('year').textContent=new Date().getFullYear();
-
-video.play().catch(()=>{
-playBtn.textContent='Play show';
-});
-
-</script>
-
-</body>
-</html>
+‎<!DOCTYPE html>
+‎<html lang="en">
+‎<head>
+‎<meta charset="UTF-8">
+‎<meta name="viewport" content="width=device-width, initial-scale=1.0">
+‎<meta name="description" content="ELEGANT BRAND - Wear Elegance Everyday. Premium women's fashion.">
+‎<title>ELEGANT BRAND | Wear Elegance Everyday</title>
+‎
+‎<script type="importmap">
+‎{
+‎  "imports": {
+‎    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+‎    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+‎  }
+‎}
+‎</script>
+‎
+‎<style>
+‎*{margin:0;padding:0;box-sizing:border-box}
+‎html{scroll-behavior:smooth}
+‎body{font-family:Arial,sans-serif;background:#f8f5ed;color:#17130d}
+‎:root{--gold:#c9a45c;--black:#100e0b;--cream:#f8f5ed}
+‎a{text-decoration:none;color:inherit}
+‎button{cursor:pointer;font-family:inherit}
+‎header{background:#100e0b;text-align:center;padding:18px 10px}
+‎.logo{width:75%;max-width:500px;max-height:150px;object-fit:contain}
+‎.brand-name{color:#d9b66d;font-size:28px;letter-spacing:5px;margin-top:8px}
+‎.tagline{color:#eee1c6;letter-spacing:3px;font-size:11px;margin-top:6px}
+‎nav{background:#17130d;display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:15px 8px;position:sticky;top:0;z-index:100;border-bottom:1px solid #c9a45c}
+‎nav a{color:#f8f5ed;font-size:12px;letter-spacing:1px}
+‎nav a:hover{color:#c9a45c}
+‎.hero{min-height:440px;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.15)),url('file_000000000aa092089aec67a3d17546ea.png') center/cover no-repeat;display:flex;align-items:center;padding:45px;color:white}
+‎.hero-content{max-width:550px}
+‎.hero h1{font-size:clamp(32px,6vw,65px);color:#e4c47f;line-height:1.1}
+‎.hero p{margin:18px 0;line-height:1.7}
+‎.gold-btn{display:inline-block;background:#c9a45c;color:#100e0b;padding:13px 23px;border:0;font-weight:bold;letter-spacing:1px;border-radius:3px}
+‎.gold-btn:hover{background:#e6ca8b}
+‎section{padding:65px 6%}
+‎.section-title{text-align:center;font-size:28px;letter-spacing:2px;margin-bottom:12px;color:#21190d}
+‎.section-sub{text-align:center;color:#786c58;margin-bottom:35px;font-size:14px}
+‎.collection-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
+‎.collection-card{background:white;border:1px solid #e2d5ba;text-align:center;overflow:hidden}
+‎.collection-card img{width:100%;height:190px;object-fit:cover;display:block}
+‎.collection-card h3{padding:15px 5px;font-size:14px;color:#3b2b14}
+‎.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+‎.product{background:white;border:1px solid #dfd2b7;text-align:center;padding-bottom:20px}
+‎.product img{width:100%;height:290px;object-fit:cover}
+‎.product h3{margin:15px 0 8px}
+‎.product p{font-size:13px;color:#786c58;margin-bottom:12px}
+‎.product button{margin:4px}
+‎.dark-section{background:#100e0b;color:#f8f5ed}
+‎.dark-section .section-title{color:#e4c47f}
+‎.dark-section .section-sub{color:#c9b995}
+‎#atelier{background:radial-gradient(circle at top,#302719,#100e0b 65%);color:white}
+‎#atelier .section-title{color:#e4c47f}
+‎.atelier-wrap{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+‎#threeBox{height:520px;background:radial-gradient(circle,#3a3022,#100e0b 70%);border:1px solid #806738;border-radius:12px;overflow:hidden;position:relative}
+‎#threeBox canvas{width:100%;height:100%;display:block}
+‎.controls-panel{background:#1c1913;border:1px solid #725b32;padding:22px;border-radius:10px}
+‎.controls-panel h3{color:#e4c47f;margin:15px 0 10px}
+‎.control-row{display:flex;gap:8px;flex-wrap:wrap}
+‎.control-row button{background:#30291d;color:#f8f5ed;border:1px solid #927443;padding:10px 13px;border-radius:4px;font-size:12px}
+‎.control-row button.active,.control-row button:hover{background:#c9a45c;color:#100e0b}
+‎.color-dot{width:30px;height:30px;border-radius:50%;border:2px solid white;padding:0}
+‎#modelStatus{color:#d8bd83;font-size:12px;margin-top:15px;line-height:1.5}
+‎#bagCount{background:#c9a45c;color:#100e0b;border-radius:50%;padding:3px 7px;font-size:11px}
+‎#cartItems{margin:15px 0;line-height:2}
+‎.poster-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:800px;margin:auto}
+‎.poster-grid img{width:100%;border:1px solid #c9a45c}
+‎.loyalty{max-width:650px;margin:auto;background:#fff;border:1px solid #d7c49b;padding:30px;text-align:center;border-radius:8px}
+‎.stamps{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:25px 0}
+‎.stamp{height:65px;border:2px dashed #c9a45c;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#98763a}
+‎.stamp.filled{background:#c9a45c;color:#100e0b;border-style:solid;font-weight:bold}
+‎.order-box{text-align:center;max-width:700px;margin:auto;line-height:2}
+‎footer{background:#100e0b;color:#eee1c6;text-align:center;padding:35px 15px;line-height:2}
+‎footer a{color:#d9b66d}
+‎input,select{padding:12px;border:1px solid #c9a45c;margin:5px;max-width:100%}
+‎@media(max-width:850px){
+‎.collection-grid{grid-template-columns:repeat(2,1fr)}
+‎.atelier-wrap{grid-template-columns:1fr}
+‎.shop-grid{grid-template-columns:1fr 1fr}
+‎#threeBox{height:430px}
+‎}
+‎@media(max-width:500px){
+‎nav{gap:13px}
+‎nav a{font-size:10px}
+‎.hero{min-height:380px}
+‎.collection-card img{height:145px}
+‎.shop-grid{grid-template-columns:1fr}
+‎.stamps{gap:5px}
+‎.stamp{height:45px;font-size:9px}
+‎#threeBox{height:390px}
+‎}
+‎</style>
+‎</head>
+‎
+‎<body>
+‎
+‎<header>
+‎<img class="logo" src="IMG-20260911-WA0002.jpg" alt="Elegant Brand Logo" onerror="this.style.display='none'">
+‎<div class="brand-name">ELEGANT BRAND</div>
+‎<div class="tagline">WEAR ELEGANCE EVERYDAY</div>
+‎</header>
+‎
+‎<nav>
+‎<a href="#home">HOME</a>
+‎<a href="#collections">COLLECTIONS</a>
+‎<a href="#shop">SHOP</a>
+‎<a href="#atelier">3D MODEL</a>
+‎<a href="#loyalty">LOYALTY</a>
+‎<a href="#posters">POSTERS</a>
+‎<a href="#about">ABOUT</a>
+‎<a href="#order">ORDER</a>
+‎<a href="#contact">CONTACT</a>
+‎<a href="#shop">BAG <span id="bagCount">0</span></a>
+‎</nav>
+‎
+‎<div class="hero" id="home">
+‎<div class="hero-content">
+‎<h1>STYLE YOUR ELEGANCE</h1>
+‎<p>Discover Fashion. Express Yourself. Explore beautiful women's collections designed to make every moment special.</p>
+‎<a href="#collections" class="gold-btn">EXPLORE COLLECTION</a>
+‎</div>
+‎</div>
+‎
+‎<section id="collections">
+‎<h2 class="section-title">SHOP OUR COLLECTIONS</h2>
+‎<p class="section-sub">Discover your favourite style</p>
+‎<div class="collection-grid">
+‎<div class="collection-card"><img src="image-11.png" alt="Birthday"><h3>Birthday</h3></div>
+‎<div class="collection-card"><img src="image-12.png" alt="Daily Wear"><h3>Daily Wear</h3></div>
+‎<div class="collection-card"><img src="image-13.png" alt="Family Functions"><h3>Family Functions</h3></div>
+‎<div class="collection-card"><img src="image-14.png" alt="College Wear"><h3>College Wear</h3></div>
+‎<div class="collection-card"><img src="image-15.png" alt="Party Wear"><h3>Party Wear</h3></div>
+‎<div class="collection-card"><img src="image-18.png" alt="Engagement"><h3>Engagement Collections</h3></div>
+‎<div class="collection-card"><img src="image-19.png" alt="Wedding"><h3>Wedding Collections</h3></div>
+‎<div class="collection-card"><img src="image-20.png" alt="Travel"><h3>Travel & Vacation</h3></div>
+‎<div class="collection-card"><img src="image-21.png" alt="Office"><h3>Office Wear</h3></div>
+‎<div class="collection-card"><img src="image-23.png" alt="Festival"><h3>Festival Collections</h3></div>
+‎</div>
+‎</section>
+‎
+‎<section id="atelier" class="dark-section">
+‎<h2 class="section-title">3D FASHION ATELIER</h2>
+‎<p class="section-sub">Explore the outfit, rotate the model and preview sizes</p>
+‎
+‎<div class="atelier-wrap">
+‎<div id="threeBox">
+‎<div style="position:absolute;top:12px;left:12px;z-index:2;color:#e4c47f;font-size:11px">ELEGANT BRAND 3D STUDIO</div>
+‎</div>
+‎
+‎<div class="controls-panel">
+‎<h3>SELECT YOUR OUTFIT</h3>
+‎<div class="control-row">
+‎<button class="active" onclick="selectDress('magenta',this)">Magenta Elegance</button>
+‎<button onclick="selectDress('classic',this)">Classic Elegance</button>
+‎<button onclick="selectDress('royal',this)">Festive Royal</button>
+‎</div>
+‎
+‎<h3>SELECT DRESS COLOUR</h3>
+‎<div class="control-row">
+‎<button class="color-dot" style="background:#a00055" onclick="changeColor('#a00055')"></button>
+‎<button class="color-dot" style="background:#171717" onclick="changeColor('#171717')"></button>
+‎<button class="color-dot" style="background:#174d37" onclick="changeColor('#174d37')"></button>
+‎<button class="color-dot" style="background:#8d1721" onclick="changeColor('#8d1721')"></button>
+‎<button class="color-dot" style="background:#243b78" onclick="changeColor('#243b78')"></button>
+‎<button class="color-dot" style="background:#c49a37" onclick="changeColor('#c49a37')"></button>
+‎</div>
+‎
+‎<h3>SIZE PREVIEW</h3>
+‎<div class="control-row">
+‎<button onclick="changeSize('S',this)">S</button>
+‎<button onclick="changeSize('M',this)" class="active">M</button>
+‎<button onclick="changeSize('L',this)">L</button>
+‎<button onclick="changeSize('XL',this)">XL</button>
+‎<button onclick="changeSize('XXL',this)">XXL</button>
+‎<button onclick="changeSize('XXXL',this)">XXXL</button>
+‎</div>
+‎
+‎<h3>MODEL VIEW</h3>
+‎<div class="control-row">
+‎<button onclick="setView('full')">Full Look</button>
+‎<button onclick="setView('detail')">Detail</button>
+‎<button onclick="setView('back')">Back View</button>
+‎</div>
+‎
+‎<h3>ANIMATION CONTROLS</h3>
+‎<div class="control-row">
+‎<button id="spinBtn" class="active" onclick="toggleSpin()">360° Rotation: ON</button>
+‎<button id="walkBtn" onclick="toggleWalk()">Runway Walk: OFF</button>
+‎</div>
+‎
+‎<p id="modelStatus">3D model ready. Drag to rotate and use controls to explore.</p>
+‎<button class="gold-btn" style="margin-top:18px;width:100%" onclick="addToBag()">ADD 3D LOOK TO BAG</button>
+‎</div>
+‎</div>
+‎</section>
+‎
+‎<section id="shop">
+‎<h2 class="section-title">FEATURED COLLECTION</h2>
+‎<p class="section-sub">Choose your favourite look</p>
+‎<div class="shop-grid">
+‎<div class="product">
+‎<img src="image-11.png" alt="Magenta Elegance">
+‎<h3>Magenta Elegance</h3>
+‎<p>Women's Collection</p>
+‎<button class="gold-btn" onclick="orderProduct('Magenta Elegance')">ORDER NOW</button>
+‎</div>
+‎<div class="product">
+‎<img src="image-12.png" alt="Classic Elegance">
+‎<h3>Classic Elegance</h3>
+‎<p>Women's Collection</p>
+‎<button class="gold-btn" onclick="orderProduct('Classic Elegance')">ORDER NOW</button>
+‎</div>
+‎<div class="product">
+‎<img src="image-13.png" alt="Festive Royal">
+‎<h3>Festive Royal</h3>
+‎<p>Women's Collection</p>
+‎<button class="gold-btn" onclick="orderProduct('Festive Royal')">ORDER NOW</button>
+‎</div>
+‎</div>
+‎</section>
+‎
+‎<section id="loyalty" class="dark-section">
+‎<h2 class="section-title">ELEGANT VIP LOYALTY</h2>
+‎<p class="section-sub">Shop more. Collect stamps. Get rewarded.</p>
+‎<div class="loyalty">
+‎<h2 style="color:#8b682c">VIP REWARD CARD</h2>
+‎<p>Collect 6 stamps to receive your reward.</p>
+‎<div class="stamps" id="stamps">
+‎<div class="stamp">1</div><div class="stamp">2</div><div class="stamp">3</div><div class="stamp">4</div><div class="stamp">5</div><div class="stamp">6</div>
+‎</div>
+‎<h3>1 FREE SELECTED WOMEN'S DRESS</h3>
+‎<p style="font-size:12px;margin-top:10px">Demo loyalty card. Stamp progress is saved on this device.</p>
+‎<input id="customerId" placeholder="Enter Customer ID">
+‎<button class="gold-btn" onclick="addStamp()">ADD STAMP</button>
+‎</div>
+‎</section>
+‎
+‎<section id="posters">
+‎<h2 class="section-title">DELIVERY & SERVICES</h2>
+‎<p class="section-sub">Your style, delivered with care</p>
+‎<div class="poster-grid">
+‎<img src="Shipping_20261008_213001_0000.png" alt="Shipping">
+‎<img src="Fast delivery_20261008_212107_0000.png" alt="Fast Delivery">
+‎</div>
+‎</section>
+‎
+‎<section id="about">
+‎<h2 class="section-title">ABOUT ELEGANT BRAND</h2>
+‎<p class="section-sub">Wear Elegance Everyday</p>
+‎<div style="max-width:750px;margin:auto;text-align:center;line-height:1.9;color:#655943">
+‎ELEGANT BRAND brings you beautiful women's fashion for every occasion. From daily wear to special celebrations, discover styles that express your personality and elegance.
+‎</div>
+‎</section>
+‎
+‎<section id="order" class="dark-section">
+‎<h2 class="section-title">ORDER NOW</h2>
+‎<p class="section-sub">Place your order with ELEGANT BRAND</p>
+‎<div class="order-box">
+‎<p>Choose your favourite women's outfit and contact us to place your order.</p>
+‎<a class="gold-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeTVbGQtcLP5-7rIJ34VAxXdEoaRWZLz5oCDEjDUP3f856joQ/viewform?usp=header" target="_blank">ORDER THROUGH FORM</a>
+‎<br><br>
+‎<a class="gold-btn" href="https://wa.me/917995396395" target="_blank">ORDER ON WHATSAPP</a>
+‎</div>
+‎</section>
+‎
+‎<section id="contact">
+‎<h2 class="section-title">CONTACT US</h2>
+‎<p class="section-sub">We are happy to help you</p>
+‎<div style="text-align:center;line-height:2">
+‎<p>WhatsApp: +91 79953 96395</p>
+‎<p>Instagram: @elegantbrand0914</p>
+‎<a class="gold-btn" href="https://wa.me/917995396395" target="_blank">CHAT ON WHATSAPP</a>
+‎</div>
+‎</section>
+‎
+‎<footer>
+‎<h2 style="color:#d9b66d;letter-spacing:3px">ELEGANT BRAND</h2>
+‎<p>WEAR ELEGANCE EVERYDAY</p>
+‎<p><a href="https://www.instagram.com/elegantbrand0914/" target="_blank">Instagram</a> |
+‎<a href="https://wa.me/917995396395" target="_blank">WhatsApp</a></p>
+‎<p>© 2026 ELEGANT BRAND. All Rights Reserved.</p>
+‎</footer>
+‎
+‎<script>
+‎let bag=[];
+‎function updateBag(){
+‎document.getElementById('bagCount').textContent=bag.length;
+‎}
+‎function addToBag(){
+‎bag.push('3D Fashion Look');
+‎updateBag();
+‎alert('3D Look added to your bag!');
+‎}
+‎function orderProduct(name){
+‎window.open('https://wa.me/917995396395?text='+encodeURIComponent('Hello ELEGANT BRAND, I want to order '+name+'. Please share price and details.'),'_blank');
+‎}
+‎function addStamp(){
+‎let id=document.getElementById('customerId').value.trim();
+‎if(!id){alert('Please enter Customer ID');return;}
+‎let count=Number(localStorage.getItem('eb_stamp_'+id)||0);
+‎if(count>=6){alert('You have collected all 6 stamps!');return;}
+‎count++;
+‎localStorage.setItem('eb_stamp_'+id,count);
+‎showStamps(count);
+‎alert('Stamp added! Total stamps: '+count);
+‎}
+‎function showStamps(count){
+‎document.querySelectorAll('.stamp').forEach((s,i)=>{
+‎s.classList.toggle('filled',i<count);
+‎s.textContent=i<count?'★':i+1;
+‎});
+‎}
+‎</script>
+‎
+‎<script type="module">
+‎import * as THREE from 'three';
+‎import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+‎
+‎const box=document.getElementById('threeBox');
+‎const scene=new THREE.Scene();
+‎scene.background=new THREE.Color('#17130e');
+‎
+‎const camera=new THREE.PerspectiveCamera(35,box.clientWidth/box.clientHeight,.1,100);
+‎camera.position.set(0,1.7,5.8);
+‎
+‎const renderer=new THREE.WebGLRenderer({antialias:true});
+‎renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+‎renderer.setSize(box.clientWidth,box.clientHeight);
+‎renderer.shadowMap.enabled=true;
+‎renderer.outputColorSpace=THREE.SRGBColorSpace;
+‎box.appendChild(renderer.domElement);
+‎
+‎const controls=new OrbitControls(camera,renderer.domElement);
+‎controls.enableDamping=true;
+‎controls.autoRotate=true;
+‎controls.autoRotateSpeed=1.5;
+‎controls.target.set(0,1.15,0);
+‎controls.minDistance=3;
+‎controls.maxDistance=8;
+‎
+‎scene.add(new THREE.HemisphereLight(0xffffff,0x49351d,2));
+‎const light=new THREE.DirectionalLight(0xffe0a0,3);
+‎light.position.set(3,5,4);
+‎scene.add(light);
+‎const fill=new THREE.PointLight(0xffffff,1.2);
+‎fill.position.set(-3,2,3);
+‎scene.add(fill);
+‎
+‎const floor=new THREE.Mesh(
+‎new THREE.CircleGeometry(3,64),
+‎new THREE.MeshStandardMaterial({color:0x302719,roughness:.8})
+‎);
+‎floor.rotation.x=-Math.PI/2;
+‎floor.position.y=-.03;
+‎scene.add(floor);
+‎
+‎const model=new THREE.Group();
+‎scene.add(model);
+‎
+‎const material=(color,metal=0,rough=.55)=>new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough});
+‎
+‎const skin=material('#c58b68');
+‎const gold=material('#d6ad5c',.75,.3);
+‎const hair=material('#17100d');
+‎const dressMat=material('#a00055',.25,.35);
+‎
+‎function sphere(parent,x,y,z,sx,sy,sz,mat){
+‎const m=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),mat);
+‎m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m;
+‎}
+‎function cylinder(parent,x,y,z,rt,rb,h,mat){
+‎const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,32),mat);
+‎m.position.set(x,y,z);parent.add(m);return m;
+‎}
+‎function capsule(parent,x,y,z,r,h,mat){
+‎const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,h,6,12),mat);
+‎m.position.set(x,y,z);parent.add(m);return m;
+‎}
+‎
+‎// Body
+‎const torso=sphere(model,0,1.35,0,.31,.48,.19,skin);
+‎const neck=cylinder(model,0,1.85,0,.09,.09,.18,skin);
+‎const head=sphere(model,0,2.08,0,.19,.25,.18,skin);
+‎const hairCap=sphere(model,0,2.18,-.045,.205,.22,.19,hair);
+‎hairCap.scale.set(.205,.22,.19);
+‎sphere(model,-.19,2.06,-.015,.06,.18,.15,hair);
+‎sphere(model,.19,2.06,-.015,.06,.18,.15,hair);
+‎
+‎// Hair down the back
+‎capsule(model,0,1.86,-.16,.12,.45,hair);
+‎
+‎// Arms with pivot joints
+‎function makeArm(side){
+‎const pivot=new THREE.Group();
+‎pivot.position.set(side*.31,1.68,0);
+‎model.add(pivot);
+‎capsule(pivot,side*.04,-.22,0,.075,.32,skin);
+‎sphere(pivot,side*.04,-.43,0,.07,.07,.07,skin);
+‎capsule(pivot,side*.04,-.62,0,.06,.3,skin);
+‎sphere(pivot,side*.04,-.8,.015,.06,.07,.06,skin);
+‎return pivot;
+‎}
+‎const leftArm=makeArm(-1);
+‎const rightArm=makeArm(1);
+‎
+‎// Legs
+‎function makeLeg(side){
+‎const pivot=new THREE.Group();
+‎pivot.position.set(side*.13,.88,0);
+‎model.add(pivot);
+‎capsule(pivot,0,-.22,0,.085,.28,skin);
+‎const knee=new THREE.Group();
+‎knee.position.y=-.45;
+‎pivot.add(knee);
+‎capsule(knee,0,-.2,0,.065,.3,skin);
+‎const foot=sphere(knee,0,-.39,.09,.075,.06,.15,skin);
+‎return {pivot,knee};
+‎}
+‎const leftLeg=makeLeg(-1);
+‎const rightLeg=makeLeg(1);
+‎
+‎// Dress upper bodice
+‎const bodice=sphere(model,0,1.42,.015,.34,.43,.22,dressMat);
+‎const waist=cylinder(model,0,1.08,0,.27,.31,.16,dressMat);
+‎
+‎// Flared skirt
+‎const skirtGeo=new THREE.CylinderGeometry(.25,.72,.85,64,1,true);
+‎const skirt=new THREE.Mesh(skirtGeo,dressMat);
+‎skirt.position.y=.61;
+‎model.add(skirt);
+‎
+‎// Skirt inner lining
+‎const lining=new THREE.Mesh(
+‎new THREE.CylinderGeometry(.24,.70,.84,64,1,true),
+‎material('#5b1534',0,.7)
+‎);
+‎lining.position.y=.61;
+‎model.add(lining);
+‎
+‎// Gold waist and hem
+‎const belt=new THREE.Mesh(new THREE.TorusGeometry(.29,.025,12,64),gold);
+‎belt.rotation.x=Math.PI/2;
+‎belt.position.y=1.08;
+‎model.add(belt);
+‎const hem=new THREE.Mesh(new THREE.TorusGeometry(.70,.025,12,64),gold);
+‎hem.rotation.x=Math.PI/2;
+‎hem.position.y=.19;
+‎model.add(hem);
+‎
+‎// Decorative embroidery
+‎for(let i=0;i<18;i++){
+‎const a=i/18*Math.PI*2;
+‎const dot=sphere(model,Math.sin(a)*.52,.42,Math.cos(a)*.52,.025,.035,.025,gold);
+‎}
+‎for(let i=0;i<5;i++){
+‎const line=new THREE.Mesh(new THREE.TorusGeometry(.34+i*.065,.009,8,48),gold);
+‎line.rotation.x=Math.PI/2;
+‎line.position.y=.35+i*.13;
+‎model.add(line);
+‎}
+‎
+‎// Dupatta
+‎const dupatta=new THREE.Mesh(
+‎new THREE.PlaneGeometry(.48,1.1),
+‎new THREE.MeshStandardMaterial({color:'#e0b8cf',side:THREE.DoubleSide,transparent:true,opacity:.88})
+‎);
+‎dupatta.position.set(.27,1.12,.23);
+‎dupatta.rotation.z=-.18;
+‎model.add(dupatta);
+‎
+‎// Earrings
+‎sphere(model,-.2,2.0,.05,.035,.07,.035,gold);
+‎sphere(model,.2,2.0,.05,.035,.07,.035,gold);
+‎
+‎let walking=false;
+‎let spin=true;
+‎let walkTime=0;
+‎let currentColor='#a00055';
+‎
+‎window.toggleSpin=()=>{
+‎spin=!spin;
+‎controls.autoRotate=spin;
+‎document.getElementById('spinBtn').textContent='360° Rotation: '+(spin?'ON':'OFF');
+‎document.getElementById('spinBtn').classList.toggle('active',spin);
+‎};
+‎window.toggleWalk=()=>{
+‎walking=!walking;
+‎document.getElementById('walkBtn').textContent='Runway Walk: '+(walking?'ON':'OFF');
+‎document.getElementById('walkBtn').classList.toggle('active',walking);
+‎document.getElementById('modelStatus').textContent=walking?'Runway walking animation is ON.':'Runway walking animation is OFF.';
+‎};
+‎
+‎window.changeColor=(color)=>{
+‎currentColor=color;
+‎dressMat.color.set(color);
+‎lining.material.color.set(color).multiplyScalar(.55);
+‎};
+‎window.selectDress=(type,button)=>{
+‎document.querySelectorAll('.controls-panel button').forEach(b=>{
+‎if(b.textContent.includes('Elegance')||b.textContent.includes('Royal'))b.classList.remove('active');
+‎});
+‎button.classList.add('active');
+‎if(type==='magenta')changeColor('#a00055');
+‎if(type==='classic')changeColor('#171717');
+‎if(type==='royal')changeColor('#8d1721');
+‎};
+‎window.changeSize=(size,button)=>{
+‎document.querySelectorAll('.controls-panel button').forEach(b=>{
+‎if(['S','M','L','XL','XXL','XXXL'].includes(b.textContent))b.classList.remove('active');
+‎});
+‎button.classList.add('active');
+‎const scales={S:.88,M:1,L:1.07,XL:1.14,XXL:1.22,XXXL:1.3};
+‎const s=scales[size]||1;
+‎model.scale.set(s,s,1);
+‎document.getElementById('modelStatus').textContent='Selected size preview: '+size+'. This is a visual size preview, not a body measurement fitting.';
+‎};
+‎window.setView=(view)=>{
+‎if(view==='full'){camera.position.set(0,1.7,5.8);controls.target.set(0,1.15,0);}
+‎if(view==='detail'){camera.position.set(0,.95,3.1);controls.target.set(0,1.25,0);}
+‎if(view==='back'){camera.position.set(0,1.7,-5.8);controls.target.set(0,1.15,0);}
+‎};
+‎
+‎window.addToBag=()=>{
+‎document.getElementById('modelStatus').textContent='Your selected 3D look has been added to the bag.';
+‎};
+‎
+‎function animate(){
+‎requestAnimationFrame(animate);
+‎const t=performance.now()*.001;
+‎if(walking){
+‎walkTime+=.075;
+‎const swing=Math.sin(walkTime)*.48;
+‎leftLeg.pivot.rotation.x=swing;
+‎rightLeg.pivot.rotation.x=-swing;
+‎leftLeg.knee.rotation.x=Math.max(0,Math.sin(walkTime+1))*0.65;
+‎rightLeg.knee.rotation.x=Math.max(0,Math.sin(walkTime+Math.PI+1))*0.65;
+‎leftArm.rotation.x=-swing*.65;
+‎rightArm.rotation.x=swing*.65;
+‎model.position.y=Math.abs(Math.sin(walkTime*2))*.035;
+‎}else{
+‎leftLeg.pivot.rotation.x=0;
+‎rightLeg.pivot.rotation.x=0;
+‎leftLeg.knee.rotation.x=0;
+‎rightLeg.knee.rotation.x=0;
+‎leftArm.rotation.x=0;
+‎rightArm.rotation.x=0;
+‎model.position.y=0;
+‎}
+‎dupatta.rotation.z=-.18+Math.sin(t*2)*.025;
+‎skirt.rotation.z=Math.sin(t*1.5)*.012;
+‎controls.update();
+‎renderer.render(scene,camera);
+‎}
+‎animate();
+‎
+‎window.addEventListener('resize',()=>{
+‎const w=box.clientWidth,h=box.clientHeight;
+‎camera.aspect=w/h;
+‎camera.updateProjectionMatrix();
+‎renderer.setSize(w,h);
+‎});
+‎</script>
+‎
+‎</body>
+‎</html>
+‎
