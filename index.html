@@ -3,1678 +3,564 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="ELEGANT BRAND - Wear Elegance Everyday. Luxury women's fashion with interactive in-site 3D try-on, S to XXXL size preview, and WhatsApp ordering.">
-<title>ELEGANT BRAND | Luxury Fashion &amp; 3D Boutique</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="ELEGANT BRAND - Wear Elegance Everyday. Premium women's fashion.">
+<title>ELEGANT BRAND | Wear Elegance Everyday</title>
 
 <script type="importmap">
 {
- "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
- }
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
 }
 </script>
 
 <style>
-:root{
- --obsidian:#0b0907;
- --charcoal:#16120e;
- --gold:#cfa95c;
- --gold-bright:#edd28f;
- --gold-deep:#9a7532;
- --ivory:#faf6ee;
- --sand:#efe6d5;
- --ink:#1f1a14;
- --muted:#6f6454;
- --border:rgba(207,169,92,.35);
- --serif:'Cormorant Garamond',Georgia,serif;
- --sans:'Montserrat',Arial,sans-serif;
-}
-
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- font-family:var(--sans);
- background:var(--ivory);
- color:var(--ink);
- overflow-x:hidden;
- line-height:1.6;
+body{font-family:Arial,sans-serif;background:#f8f5ed;color:#17130d}
+:root{--gold:#c9a45c;--black:#100e0b;--cream:#f8f5ed}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+header{background:#100e0b;text-align:center;padding:18px 10px}
+.logo{width:75%;max-width:500px;max-height:150px;object-fit:contain}
+.brand-name{color:#d9b66d;font-size:28px;letter-spacing:5px;margin-top:8px}
+.tagline{color:#eee1c6;letter-spacing:3px;font-size:11px;margin-top:6px}
+nav{background:#17130d;display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:15px 8px;position:sticky;top:0;z-index:100;border-bottom:1px solid #c9a45c}
+nav a{color:#f8f5ed;font-size:12px;letter-spacing:1px}
+nav a:hover{color:#c9a45c}
+.hero{min-height:440px;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.15)),url('file_000000000aa092089aec67a3d17546ea.png') center/cover no-repeat;display:flex;align-items:center;padding:45px;color:white}
+.hero-content{max-width:550px}
+.hero h1{font-size:clamp(32px,6vw,65px);color:#e4c47f;line-height:1.1}
+.hero p{margin:18px 0;line-height:1.7}
+.gold-btn{display:inline-block;background:#c9a45c;color:#100e0b;padding:13px 23px;border:0;font-weight:bold;letter-spacing:1px;border-radius:3px}
+.gold-btn:hover{background:#e6ca8b}
+section{padding:65px 6%}
+.section-title{text-align:center;font-size:28px;letter-spacing:2px;margin-bottom:12px;color:#21190d}
+.section-sub{text-align:center;color:#786c58;margin-bottom:35px;font-size:14px}
+.collection-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
+.collection-card{background:white;border:1px solid #e2d5ba;text-align:center;overflow:hidden}
+.collection-card img{width:100%;height:190px;object-fit:cover;display:block}
+.collection-card h3{padding:15px 5px;font-size:14px;color:#3b2b14}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.product{background:white;border:1px solid #dfd2b7;text-align:center;padding-bottom:20px}
+.product img{width:100%;height:290px;object-fit:cover}
+.product h3{margin:15px 0 8px}
+.product p{font-size:13px;color:#786c58;margin-bottom:12px}
+.product button{margin:4px}
+.dark-section{background:#100e0b;color:#f8f5ed}
+.dark-section .section-title{color:#e4c47f}
+.dark-section .section-sub{color:#c9b995}
+#atelier{background:radial-gradient(circle at top,#302719,#100e0b 65%);color:white}
+#atelier .section-title{color:#e4c47f}
+.atelier-wrap{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+#threeBox{height:520px;background:radial-gradient(circle,#3a3022,#100e0b 70%);border:1px solid #806738;border-radius:12px;overflow:hidden;position:relative}
+#threeBox canvas{width:100%;height:100%;display:block}
+.controls-panel{background:#1c1913;border:1px solid #725b32;padding:22px;border-radius:10px}
+.controls-panel h3{color:#e4c47f;margin:15px 0 10px}
+.control-row{display:flex;gap:8px;flex-wrap:wrap}
+.control-row button{background:#30291d;color:#f8f5ed;border:1px solid #927443;padding:10px 13px;border-radius:4px;font-size:12px}
+.control-row button.active,.control-row button:hover{background:#c9a45c;color:#100e0b}
+.color-dot{width:30px;height:30px;border-radius:50%;border:2px solid white;padding:0}
+#modelStatus{color:#d8bd83;font-size:12px;margin-top:15px;line-height:1.5}
+#bagCount{background:#c9a45c;color:#100e0b;border-radius:50%;padding:3px 7px;font-size:11px}
+#cartItems{margin:15px 0;line-height:2}
+.poster-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:800px;margin:auto}
+.poster-grid img{width:100%;border:1px solid #c9a45c}
+.loyalty{max-width:650px;margin:auto;background:#fff;border:1px solid #d7c49b;padding:30px;text-align:center;border-radius:8px}
+.stamps{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:25px 0}
+.stamp{height:65px;border:2px dashed #c9a45c;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#98763a}
+.stamp.filled{background:#c9a45c;color:#100e0b;border-style:solid;font-weight:bold}
+.order-box{text-align:center;max-width:700px;margin:auto;line-height:2}
+footer{background:#100e0b;color:#eee1c6;text-align:center;padding:35px 15px;line-height:2}
+footer a{color:#d9b66d}
+input,select{padding:12px;border:1px solid #c9a45c;margin:5px;max-width:100%}
+@media(max-width:850px){
+.collection-grid{grid-template-columns:repeat(2,1fr)}
+.atelier-wrap{grid-template-columns:1fr}
+.shop-grid{grid-template-columns:1fr 1fr}
+#threeBox{height:430px}
 }
-
-.top-bar{
- background:var(--obsidian);
- color:var(--gold-bright);
- text-align:center;
- font-size:10px;
- letter-spacing:2.4px;
- text-transform:uppercase;
- padding:9px 14px;
- border-bottom:1px solid var(--border);
-}
-
-/* HEADER */
-.site-header{
- position:sticky;top:0;z-index:200;
- background:rgba(11,9,7,.93);
- backdrop-filter:blur(12px);
- -webkit-backdrop-filter:blur(12px);
- border-bottom:1px solid var(--border);
-}
-.header-inner{
- max-width:1320px;margin:auto;
- padding:12px 24px;
- display:flex;align-items:center;justify-content:space-between;gap:20px;
-}
-.brand-link{display:flex;align-items:center;text-decoration:none}
-.logo{height:44px;width:auto;max-width:220px;object-fit:contain;display:block}
-
-.nav-links{display:flex;align-items:center;gap:22px}
-.nav-links a{
- color:#e8d9b8;text-decoration:none;font-size:11px;
- font-weight:500;letter-spacing:1.8px;text-transform:uppercase;
- position:relative;padding:4px 0;transition:color .25s;
-}
-.nav-links a::after{
- content:"";position:absolute;left:0;bottom:0;width:0;height:1px;
- background:var(--gold);transition:width .3s ease;
-}
-.nav-links a:hover{color:#fff}
-.nav-links a:hover::after{width:100%}
-
-.header-actions{display:flex;align-items:center;gap:12px}
-.cart-pill{
- display:inline-flex;align-items:center;gap:8px;
- background:linear-gradient(135deg,rgba(207,169,92,.2),rgba(154,117,50,.15));
- border:1px solid var(--gold);color:var(--gold-bright);
- padding:8px 14px;border-radius:30px;cursor:pointer;
- font-family:var(--sans);font-size:11px;font-weight:600;
- letter-spacing:1.2px;transition:all .25s;
-}
-.cart-pill:hover{background:var(--gold);color:var(--obsidian)}
-.cart-count{
- background:var(--gold);color:var(--obsidian);
- width:20px;height:20px;border-radius:50%;
- display:inline-flex;align-items:center;justify-content:center;
- font-size:10px;font-weight:700;
-}
-.menu-toggle{
- display:none;background:none;border:1px solid var(--border);
- color:var(--gold-bright);padding:7px 11px;border-radius:6px;
- font-size:16px;cursor:pointer;
-}
-
-/* SHARED */
-section{padding:76px 24px}
-.container{max-width:1280px;margin:auto}
-.sec-head{text-align:center;max-width:700px;margin:0 auto 44px}
-.eyebrow{
- display:inline-block;font-size:10px;letter-spacing:3.5px;
- text-transform:uppercase;color:var(--gold-deep);
- font-weight:600;margin-bottom:10px;
-}
-.dark .eyebrow{color:var(--gold)}
-h2{
- font-family:var(--serif);font-size:clamp(30px,4vw,44px);
- font-weight:600;letter-spacing:1.5px;line-height:1.15;
- color:var(--ink);margin-bottom:14px;
-}
-.dark h2{color:var(--gold-bright)}
-.sec-head p{font-size:14px;color:var(--muted)}
-.dark .sec-head p{color:#d5c6ab}
-
-.btn{
- display:inline-flex;align-items:center;justify-content:center;gap:8px;
- padding:13px 26px;border-radius:4px;
- font-family:var(--sans);font-size:11px;font-weight:600;
- letter-spacing:2px;text-transform:uppercase;text-decoration:none;
- cursor:pointer;transition:all .28s ease;border:1px solid transparent;
-}
-.btn-gold{
- background:linear-gradient(135deg,var(--gold-bright),var(--gold-deep));
- color:var(--obsidian);border-color:#f6e2b3;
- box-shadow:0 8px 20px rgba(154,117,50,.28);
-}
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(207,169,92,.4)}
-.btn-outline{background:transparent;color:var(--gold-bright);border-color:var(--gold)}
-.btn-outline:hover{background:var(--gold);color:var(--obsidian)}
-.btn-dark{background:var(--obsidian);color:var(--gold-bright);border-color:var(--gold-deep)}
-.btn-dark:hover{background:#241c13}
-
-/* HERO */
-.hero{
- background:radial-gradient(circle at top,#241b11 0%,var(--obsidian) 75%);
- padding:34px 24px 64px;text-align:center;
- border-bottom:1px solid var(--border);
-}
-.hero-frame{
- max-width:1180px;margin:auto;
- border:1px solid var(--border);border-radius:14px;
- padding:12px;background:rgba(255,255,255,.02);
- box-shadow:0 25px 60px rgba(0,0,0,.65);
-}
-.hero-banner{
- width:100%;height:auto;max-height:540px;object-fit:cover;
- display:block;border-radius:9px;
-}
-.hero-copy{max-width:720px;margin:32px auto 0;color:#efe2c8}
-.hero-copy h1{
- font-family:var(--serif);font-size:clamp(34px,5vw,56px);
- font-weight:500;letter-spacing:2px;color:var(--gold-bright);
- margin-bottom:12px;
-}
-.hero-copy p{font-size:14px;color:#cbbba0;margin-bottom:26px}
-.hero-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
-
-/* COLLECTIONS */
-#collections{background:linear-gradient(180deg,var(--ivory),var(--sand))}
-.collection-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
-.collection-card{
- position:relative;display:block;text-decoration:none;
- border-radius:10px;overflow:hidden;
- border:1px solid rgba(207,169,92,.45);
- background:var(--obsidian);
- box-shadow:0 12px 28px rgba(17,12,7,.12);
- transition:transform .35s ease,box-shadow .35s ease;
-}
-.collection-card:hover{transform:translateY(-7px);box-shadow:0 20px 40px rgba(17,12,7,.22)}
-.collection-card img{
- width:100%;aspect-ratio:3/4;object-fit:cover;display:block;
- transition:transform .6s ease,opacity .35s ease;
-}
-.collection-card:hover img{transform:scale(1.06);opacity:.88}
-.collection-caption{
- position:absolute;left:0;right:0;bottom:0;padding:36px 12px 14px;
- background:linear-gradient(to top,rgba(11,9,7,.92),rgba(11,9,7,.45) 60%,transparent);
- text-align:center;
-}
-.collection-caption h3{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--gold-bright)}
-.collection-caption span{display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#d9ccb3;margin-top:3px}
-
-/* INTERACTIVE 3D STUDIO */
-#tryon{
- background:radial-gradient(circle at 30% 25%,#2b2013 0%,var(--obsidian) 75%);
- color:#efe2c8;
- border-top:1px solid var(--border);
- border-bottom:1px solid var(--border);
-}
-.studio-shell{
- display:grid;
- grid-template-columns:1.2fr 1fr;
- gap:26px;
- background:rgba(255,255,255,.025);
- border:1px solid var(--border);
- border-radius:18px;
- padding:22px;
- box-shadow:0 30px 70px rgba(0,0,0,.6);
-}
-.canvas-stage{
- position:relative;
- height:560px;
- border-radius:14px;
- overflow:hidden;
- background:radial-gradient(circle at 50% 35%,#312517 0%,#120e09 65%,#080604 100%);
- border:1px solid rgba(207,169,92,.35);
-}
-#threeCanvas{
- width:100%;height:100%;display:block;cursor:grab;touch-action:none;
-}
-#threeCanvas:active{cursor:grabbing}
-
-.stage-top-badges{
- position:absolute;top:14px;left:14px;right:14px;
- display:flex;justify-content:space-between;align-items:center;
- pointer-events:none;z-index:5;gap:8px;flex-wrap:wrap;
-}
-.stage-badge{
- background:rgba(11,9,7,.82);
- border:1px solid var(--gold);
- color:var(--gold-bright);
- font-size:9px;letter-spacing:1.8px;text-transform:uppercase;
- padding:6px 12px;border-radius:20px;
-}
-.cam-bar{
- position:absolute;bottom:14px;left:14px;right:14px;
- display:flex;justify-content:center;flex-wrap:wrap;gap:8px;z-index:6;
-}
-.cam-btn{
- background:rgba(11,9,7,.85);
- border:1px solid rgba(207,169,92,.45);
- color:#efe2c8;font-family:var(--sans);
- font-size:10px;letter-spacing:1px;text-transform:uppercase;
- padding:7px 12px;border-radius:20px;cursor:pointer;
- transition:all .2s;
-}
-.cam-btn:hover,.cam-btn.active{
- background:var(--gold);color:var(--obsidian);border-color:#fff2cc;font-weight:600;
-}
-
-.studio-controls{
- display:flex;flex-direction:column;gap:18px;
- text-align:left;padding:6px 4px;
-}
-.ctrl-block{
- background:rgba(11,9,7,.55);
- border:1px solid rgba(207,169,92,.22);
- border-radius:12px;padding:16px;
-}
-.ctrl-title{
- font-size:10px;letter-spacing:2.2px;text-transform:uppercase;
- color:var(--gold);font-weight:600;margin-bottom:10px;display:block;
-}
-.dress-selector{display:grid;grid-template-columns:1fr;gap:8px}
-.dress-tab{
- display:flex;justify-content:space-between;align-items:center;
- padding:11px 14px;border-radius:8px;
- background:rgba(255,255,255,.03);
- border:1px solid rgba(207,169,92,.25);
- color:#efe2c8;cursor:pointer;text-align:left;
- font-family:var(--sans);transition:all .25s;
-}
-.dress-tab strong{font-family:var(--serif);font-size:18px;color:var(--gold-bright);display:block}
-.dress-tab span{font-size:11px;color:#cbbba0}
-.dress-tab.active{
- background:linear-gradient(135deg,rgba(207,169,92,.22),rgba(154,117,50,.12));
- border-color:var(--gold);box-shadow:0 0 18px rgba(207,169,92,.18);
-}
-
-.swatch-row{display:flex;flex-wrap:wrap;gap:10px}
-.swatch{
- display:inline-flex;align-items:center;gap:8px;
- padding:7px 12px;border-radius:24px;
- background:rgba(255,255,255,.04);
- border:1px solid rgba(207,169,92,.3);
- color:#efe2c8;font-size:11px;cursor:pointer;transition:all .2s;
-}
-.swatch-dot{
- width:14px;height:14px;border-radius:50%;
- border:1px solid rgba(255,255,255,.5);display:inline-block;
-}
-.swatch.active{border-color:var(--gold-bright);background:rgba(207,169,92,.2);font-weight:600}
-
-.size-pills{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.size-pill{
- padding:10px 4px;border-radius:6px;
- background:rgba(255,255,255,.04);
- border:1px solid rgba(207,169,92,.3);
- color:#efe2c8;font-family:var(--sans);font-size:11px;font-weight:600;
- cursor:pointer;text-align:center;transition:all .2s;
-}
-.size-pill:hover{border-color:var(--gold)}
-.size-pill.active{
- background:linear-gradient(135deg,var(--gold-bright),var(--gold-deep));
- color:var(--obsidian);border-color:#fff2cc;
-}
-.size-metrics{
- margin-top:10px;font-size:11px;color:#d6c6aa;
- display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;
- border-top:1px solid rgba(207,169,92,.15);padding-top:9px;
-}
-
-.detail-list{
- list-style:none;font-size:12px;color:#dfd0b4;
- display:grid;gap:6px;
-}
-.detail-list li strong{color:var(--gold-bright);font-weight:600}
-.studio-cta-row{display:flex;gap:10px;flex-wrap:wrap}
-.studio-cta-row .btn{flex:1}
-
-/* FEATURED OUTFITS */
-#shop{background:var(--ivory)}
-.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:1100px;margin:auto}
-.product{
- background:#fffcf6;border:1px solid rgba(207,169,92,.45);
- border-radius:12px;overflow:hidden;
- box-shadow:0 14px 34px rgba(24,18,10,.07);
- display:flex;flex-direction:column;transition:transform .3s ease;
-}
-.product:hover{transform:translateY(-4px)}
-.product-stage{
- height:250px;
- background:radial-gradient(circle at center,#f5ead3 0%,#dfd0b3 100%);
- display:flex;align-items:center;justify-content:center;
- position:relative;padding:20px;border-bottom:1px solid rgba(207,169,92,.25);
-}
-.product-tag{
- position:absolute;top:14px;left:14px;
- background:var(--obsidian);color:var(--gold-bright);
- font-size:9px;letter-spacing:1.8px;text-transform:uppercase;
- padding:5px 10px;border-radius:20px;border:1px solid var(--gold);
-}
-.dress-svg{width:125px;height:190px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.22));transition:all .35s ease}
-.product-info{padding:22px;text-align:left;flex:1;display:flex;flex-direction:column}
-.product-info h3{font-family:var(--serif);font-size:24px;color:var(--ink);margin-bottom:4px}
-.product-info .desc{font-size:12px;color:var(--muted);margin-bottom:10px}
-.price{font-size:12px;font-weight:600;color:var(--gold-deep);letter-spacing:1px;margin-bottom:12px}
-.form-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin:8px 0 5px;display:block;font-weight:600}
-select{
- width:100%;padding:10px 12px;border:1px solid rgba(154,117,50,.45);
- border-radius:6px;background:#fff;color:var(--ink);font-family:var(--sans);font-size:13px;
-}
-.product-actions{display:grid;gap:8px;margin-top:14px}
-.cart-feedback{text-align:center;min-height:24px;margin-top:22px;font-size:13px;font-weight:600;color:#2e6b34}
-
-/* VIP LOYALTY */
-#loyalty{background:linear-gradient(180deg,var(--sand),var(--ivory))}
-.vip-card{
- max-width:560px;margin:auto;
- background:linear-gradient(135deg,#18130d 0%,#302314 50%,#14100b 100%);
- border:1.5px solid var(--gold);border-radius:18px;
- padding:32px 26px;color:#f5e6c8;text-align:center;
- box-shadow:0 24px 55px rgba(17,12,7,.28);position:relative;overflow:hidden;
-}
-.vip-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.vip-top h3{font-family:var(--serif);font-size:24px;letter-spacing:2px;color:var(--gold-bright)}
-.vip-chip{font-size:9px;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--gold);padding:4px 10px;border-radius:20px;color:var(--gold-bright)}
-#customerQR{background:#fff;padding:10px;border-radius:10px;display:inline-block;margin:8px auto 10px}
-#customerQR img{display:block}
-#customerId{font-size:12px;letter-spacing:2px;color:var(--gold-bright);margin-bottom:18px}
-.stamps{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0 22px}
-.stamp{
- aspect-ratio:1/1;max-width:56px;width:100%;margin:auto;
- border:1px dashed var(--gold);border-radius:50%;
- display:flex;align-items:center;justify-content:center;
- background:rgba(255,255,255,.04);overflow:hidden;transition:all .3s ease;
-}
-.stamp img{width:76%;height:76%;object-fit:contain;border-radius:50%;opacity:.18;filter:grayscale(100%)}
-.stamp.filled{background:linear-gradient(135deg,var(--gold-bright),var(--gold-deep));border:1px solid #fff3cf;box-shadow:0 0 15px rgba(207,169,92,.5)}
-.stamp.filled img{opacity:1;filter:none}
-#stampStatus{font-size:13px;font-weight:600;color:var(--gold-bright)}
-#rewardStatus{font-size:13px;color:#ead9b8;margin-top:4px}
-.small-note{font-size:11px;color:#bcae94;margin-top:12px}
-
-.staff-details{
- max-width:560px;margin:22px auto 0;background:#fffcf6;
- border:1px solid var(--border);border-radius:12px;padding:14px 20px;text-align:center;
-}
-.staff-details summary{cursor:pointer;font-size:11px;font-weight:600;letter-spacing:2px;color:var(--gold-deep);list-style:none}
-.scanner-box{padding-top:18px}
-.scanner-box p{font-size:12px;color:var(--muted);margin-bottom:12px}
-#reader{width:100%;max-width:320px;margin:14px auto}
-#scanResult{font-size:12px;color:var(--ink);margin-top:10px;overflow-wrap:anywhere}
-
-/* POSTERS, ABOUT, ORDER, FOOTER */
-#posters{background:var(--obsidian);color:var(--ivory)}
-.poster-frame{max-width:540px;margin:auto;border:1.5px solid var(--gold);border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-.poster-frame img{width:100%;display:block;transition:opacity .45s ease}
-.poster-dots{display:flex;justify-content:center;gap:10px;margin-top:18px}
-.poster-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold);background:transparent;cursor:pointer}
-.poster-dot.active{background:var(--gold)}
-
-#about{background:var(--ivory);text-align:center}
-.about-box{max-width:760px;margin:auto;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:42px 20px}
-.about-box p{font-size:15px;color:var(--muted);line-height:1.9}
-
-#order{background:linear-gradient(135deg,#1d160e,var(--obsidian));color:var(--ivory);text-align:center;border-top:1px solid var(--border)}
-.order-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:16px}
-
-footer{background:#070605;color:#cbbba0;padding:54px 24px 36px;text-align:center;border-top:1px solid var(--gold-deep)}
-footer h2{font-family:var(--serif);color:var(--gold-bright);font-size:30px;margin-bottom:8px}
-.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:24px 0}
-.footer-meta{font-size:12px;color:#9d8f79;margin-top:8px}
-
-/* SLIDE-OUT BAG DRAWER */
-.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:400;opacity:0;pointer-events:none;transition:opacity .3s ease}
-.drawer-backdrop.open{opacity:1;pointer-events:auto}
-.cart-drawer{
- position:fixed;top:0;right:0;bottom:0;width:min(410px,100vw);
- background:var(--obsidian);color:var(--ivory);border-left:1px solid var(--gold);
- z-index:450;transform:translateX(100%);transition:transform .35s cubic-bezier(.22,1,.36,1);
- display:flex;flex-direction:column;
-}
-.cart-drawer.open{transform:translateX(0)}
-.drawer-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-.drawer-head h3{font-family:var(--serif);font-size:24px;color:var(--gold-bright)}
-.drawer-close{background:none;border:1px solid var(--border);color:var(--gold-bright);width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
-.drawer-body{flex:1;overflow-y:auto;padding:20px 24px}
-#cartEmpty{color:#b6a68d;font-size:13px;text-align:center;padding:40px 10px}
-#cartItems{list-style:none}
-#cartItems li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(207,169,92,.18)}
-.cart-item-title{font-family:var(--serif);font-size:19px;color:var(--gold-bright);display:block}
-.cart-item-meta{font-size:12px;color:#cbbba0}
-.remove-item{background:none;border:1px solid rgba(207,169,92,.4);color:#e4d3b3;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;border-radius:4px;cursor:pointer}
-.remove-item:hover{background:var(--gold);color:var(--obsidian)}
-.drawer-foot{padding:20px 24px;border-top:1px solid var(--border);background:#14100b;display:grid;gap:10px}
-
-@media(max-width:1024px){
- .collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .studio-shell{grid-template-columns:1fr}
- .canvas-stage{height:470px}
- .products{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:768px){
- .menu-toggle{display:inline-flex}
- .nav-links{
-  display:none;position:absolute;top:100%;left:0;right:0;
-  background:rgba(11,9,7,.98);flex-direction:column;
-  padding:18px 24px;gap:14px;border-bottom:1px solid var(--gold);
- }
- .nav-links.open{display:flex}
- section{padding:54px 16px}
- .products{grid-template-columns:1fr}
-}
-@media(max-width:540px){
- .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .collection-caption h3{font-size:15px}
- .canvas-stage{height:410px}
- .size-pills{grid-template-columns:repeat(3,1fr)}
- .stamps{gap:6px}
- .header-inner{padding:10px 14px}
- .logo{height:36px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+@media(max-width:500px){
+nav{gap:13px}
+nav a{font-size:10px}
+.hero{min-height:380px}
+.collection-card img{height:145px}
+.shop-grid{grid-template-columns:1fr}
+.stamps{gap:5px}
+.stamp{height:45px;font-size:9px}
+#threeBox{height:390px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="top-bar">
- Wear Elegance Everyday &bull; In-Site 3D Dress &amp; Size Atelier (S &ndash; XXXL) &bull; VIP Rewards
-</div>
-
-<header class="site-header">
- <div class="header-inner">
-  <a href="#home" class="brand-link">
-   <img src="IMG-20260911-WA0002.jpg" alt="ELEGANT BRAND Logo" class="logo">
-  </a>
-
-  <nav class="nav-links" id="navMenu">
-   <a href="#collections" onclick="closeNav()">Collections</a>
-   <a href="#tryon" onclick="closeNav()">3D Atelier</a>
-   <a href="#shop" onclick="closeNav()">Shop</a>
-   <a href="#loyalty" onclick="closeNav()">VIP Rewards</a>
-   <a href="#posters" onclick="closeNav()">Posters</a>
-   <a href="#about" onclick="closeNav()">About</a>
-   <a href="#contact" onclick="closeNav()">Contact</a>
-  </nav>
-
-  <div class="header-actions">
-   <button class="cart-pill" type="button" onclick="openCart()" aria-label="Open shopping bag">
-    BAG <span class="cart-count" id="cartCount">0</span>
-   </button>
-   <button class="menu-toggle" type="button" onclick="toggleNav()" aria-label="Toggle navigation menu">&#9776;</button>
-  </div>
- </div>
+<header>
+<img class="logo" src="IMG-20260911-WA0002.jpg" alt="Elegant Brand Logo" onerror="this.style.display='none'">
+<div class="brand-name">ELEGANT BRAND</div>
+<div class="tagline">WEAR ELEGANCE EVERYDAY</div>
 </header>
 
-<!-- HERO -->
-<section class="hero" id="home">
- <div class="hero-frame">
-  <img src="file_000000000aa092089aec67a3d17546ea.png" alt="Elegant Brand Luxury Banner" class="hero-banner">
- </div>
- <div class="hero-copy">
-  <span class="eyebrow">Signature Women's Boutique</span>
-  <h1>Wear Elegance Everyday</h1>
-  <p>Explore outfits on our live 3D mannequin right inside our boutique &mdash; switch dresses, inspect every zari detail, and preview sizes S to XXXL.</p>
-  <div class="hero-cta">
-   <a href="#tryon" class="btn btn-gold">Open 3D Dress Atelier</a>
-   <a href="#collections" class="btn btn-outline">Browse Collections</a>
-  </div>
- </div>
-</section>
+<nav>
+<a href="#home">HOME</a>
+<a href="#collections">COLLECTIONS</a>
+<a href="#shop">SHOP</a>
+<a href="#atelier">3D MODEL</a>
+<a href="#loyalty">LOYALTY</a>
+<a href="#posters">POSTERS</a>
+<a href="#about">ABOUT</a>
+<a href="#order">ORDER</a>
+<a href="#contact">CONTACT</a>
+<a href="#shop">BAG <span id="bagCount">0</span></a>
+</nav>
 
-<!-- COLLECTIONS -->
+<div class="hero" id="home">
+<div class="hero-content">
+<h1>STYLE YOUR ELEGANCE</h1>
+<p>Discover Fashion. Express Yourself. Explore beautiful women's collections designed to make every moment special.</p>
+<a href="#collections" class="gold-btn">EXPLORE COLLECTION</a>
+</div>
+</div>
+
 <section id="collections">
- <div class="container">
-  <div class="sec-head">
-   <span class="eyebrow">Curated Categories</span>
-   <h2>Shop Our Collections</h2>
-   <p>Select any occasion to preview signature ensembles in our 3D studio or boutique catalog.</p>
-  </div>
-
-  <div class="collection-grid">
-   <a class="collection-card" href="#tryon" onclick="pickDressFromCollection('magenta')">
-    <img src="image-11.png" alt="Birthday" loading="lazy">
-    <div class="collection-caption"><h3>Birthday</h3><span>Preview 3D</span></div>
-   </a>
-   <a class="collection-card" href="#tryon" onclick="pickDressFromCollection('classic')">
-    <img src="image-12.png" alt="Daily Wear" loading="lazy">
-    <div class="collection-caption"><h3>Daily Wear</h3><span>Preview 3D</span></div>
-   </a>
-   <a class="collection-card" href="#tryon" onclick="pickDressFromCollection('festive')">
-    <img src="image-13.png" alt="Family Functions" loading="lazy">
-    <div class="collection-caption"><h3>Family Functions</h3><span>Preview 3D</span></div>
-   </a>
-   <a class="collection-card" href="#tryon" onclick="pickDressFromCollection('classic')">
-    <img src="image-14.png" alt="College Wear" loading="lazy">
-    <div class="collection-caption"><h3>College Wear</h3><span>Preview 3D</span></div>
-   </a>
-   <a class="collection-card" href="#tryon" onclick="pickDressFromCollection('magenta')">
-    <img src="image-15.png" alt="Party Wear" loading="lazy">
-    <div class="collection-caption"><h3>Party Wear</h3><span>Preview 3D</span></div>
-   </a>
-   <a class="collection-card" href="#tryon" onclick="pickDressFromCollection('festive')">
-    <img src="image-18.png" alt="Engagement Collections" loading="lazy">
-    <div class="collection-caption"><h3>Engagement</h3><span>Preview 3D</span></div>
-   </a>
-   <a class="collection-card" href="#tryon" onclick="pickDressFromCollection('festive')">
-    <img src="image-19.png" alt="Wedding Collections" loading="lazy">
-    <div class="collection-caption"><h3>Wedding</h3><span>Preview 3D</span></div>
-   </a>
-   <a class="collection-card" href="#tryon" onclick="pickDressFromCollection('classic')">
-    <img src="image-20.png" alt="Travel and Vacation" loading="lazy">
-    <div class="collection-caption"><h3>Travel &amp; Vacation</h3><span>Preview 3D</span></div>
-   </a>
-   <a class="collection-card" href="#tryon" onclick="pickDressFromCollection('classic')">
-    <img src="image-21.png" alt="Office Wear" loading="lazy">
-    <div class="collection-caption"><h3>Office Wear</h3><span>Preview 3D</span></div>
-   </a>
-   <a class="collection-card" href="#tryon" onclick="pickDressFromCollection('festive')">
-    <img src="image-23.png" alt="Festival Collections" loading="lazy">
-    <div class="collection-caption"><h3>Festival</h3><span>Preview 3D</span></div>
-   </a>
-  </div>
- </div>
+<h2 class="section-title">SHOP OUR COLLECTIONS</h2>
+<p class="section-sub">Discover your favourite style</p>
+<div class="collection-grid">
+<div class="collection-card"><img src="image-11.png" alt="Birthday"><h3>Birthday</h3></div>
+<div class="collection-card"><img src="image-12.png" alt="Daily Wear"><h3>Daily Wear</h3></div>
+<div class="collection-card"><img src="image-13.png" alt="Family Functions"><h3>Family Functions</h3></div>
+<div class="collection-card"><img src="image-14.png" alt="College Wear"><h3>College Wear</h3></div>
+<div class="collection-card"><img src="image-15.png" alt="Party Wear"><h3>Party Wear</h3></div>
+<div class="collection-card"><img src="image-18.png" alt="Engagement"><h3>Engagement Collections</h3></div>
+<div class="collection-card"><img src="image-19.png" alt="Wedding"><h3>Wedding Collections</h3></div>
+<div class="collection-card"><img src="image-20.png" alt="Travel"><h3>Travel & Vacation</h3></div>
+<div class="collection-card"><img src="image-21.png" alt="Office"><h3>Office Wear</h3></div>
+<div class="collection-card"><img src="image-23.png" alt="Festival"><h3>Festival Collections</h3></div>
+</div>
 </section>
 
-<!-- IN-SITE INTERACTIVE 3D BOUTIQUE STUDIO -->
-<section id="tryon" class="dark">
- <div class="container">
-  <div class="sec-head">
-   <span class="eyebrow">In-Site Virtual 3D Atelier</span>
-   <h2>Interactive 3D Dress &amp; Size Studio</h2>
-   <p>Switch outfits, zoom into embroidery and zari borders, and watch the 3D mannequin adjust live to sizes S through XXXL &mdash; right here on our website.</p>
-  </div>
+<section id="atelier" class="dark-section">
+<h2 class="section-title">3D FASHION ATELIER</h2>
+<p class="section-sub">Explore the outfit, rotate the model and preview sizes</p>
 
-  <div class="studio-shell">
-   <!-- 3D CANVAS -->
-   <div class="canvas-stage">
-    <div class="stage-top-badges">
-     <span class="stage-badge" id="stageDressBadge">Magenta Elegance &bull; Size M</span>
-     <span class="stage-badge">Drag 360&deg; &bull; Pinch / Scroll Zoom</span>
-    </div>
+<div class="atelier-wrap">
+<div id="threeBox">
+<div style="position:absolute;top:12px;left:12px;z-index:2;color:#e4c47f;font-size:11px">ELEGANT BRAND 3D STUDIO</div>
+</div>
 
-    <canvas id="threeCanvas"></canvas>
+<div class="controls-panel">
+<h3>SELECT YOUR OUTFIT</h3>
+<div class="control-row">
+<button class="active" onclick="selectDress('magenta',this)">Magenta Elegance</button>
+<button onclick="selectDress('classic',this)">Classic Elegance</button>
+<button onclick="selectDress('royal',this)">Festive Royal</button>
+</div>
 
-    <div class="cam-bar">
-     <button class="cam-btn active" type="button" onclick="set3DCamera('full', this)">Full Look</button>
-     <button class="cam-btn" type="button" onclick="set3DCamera('bodice', this)">Embroidery Detail</button>
-     <button class="cam-btn" type="button" onclick="set3DCamera('hem', this)">Zari Border</button>
-     <button class="cam-btn" type="button" onclick="set3DCamera('back', this)">Back View</button>
-     <button class="cam-btn active" id="autoRotateBtn" type="button" onclick="toggle3DRotate(this)">Auto Spin: ON</button>
-    </div>
-   </div>
+<h3>SELECT DRESS COLOUR</h3>
+<div class="control-row">
+<button class="color-dot" style="background:#a00055" onclick="changeColor('#a00055')"></button>
+<button class="color-dot" style="background:#171717" onclick="changeColor('#171717')"></button>
+<button class="color-dot" style="background:#174d37" onclick="changeColor('#174d37')"></button>
+<button class="color-dot" style="background:#8d1721" onclick="changeColor('#8d1721')"></button>
+<button class="color-dot" style="background:#243b78" onclick="changeColor('#243b78')"></button>
+<button class="color-dot" style="background:#c49a37" onclick="changeColor('#c49a37')"></button>
+</div>
 
-   <!-- STUDIO CONTROLS -->
-   <div class="studio-controls">
-    <div class="ctrl-block">
-     <span class="ctrl-title">1. Select Outfit</span>
-     <div class="dress-selector" id="dressSelector">
-      <button class="dress-tab active" type="button" data-dress="magenta" onclick="select3DDress('magenta', this)">
-       <div>
-        <strong>Magenta Elegance</strong>
-        <span>Flared Silk Anarkali &amp; Gold Zari Dupatta</span>
-       </div>
-       <span>&#10022;</span>
-      </button>
-      <button class="dress-tab" type="button" data-dress="classic" onclick="select3DDress('classic', this)">
-       <div>
-        <strong>Classic Elegance</strong>
-        <span>A-Line Everyday Grace with Piping Border</span>
-       </div>
-       <span>&#10022;</span>
-      </button>
-      <button class="dress-tab" type="button" data-dress="festive" onclick="select3DDress('festive', this)">
-       <div>
-        <strong>Festive Royal</strong>
-        <span>Double-Tier Royal Gown &amp; Heavy Zari Work</span>
-       </div>
-       <span>&#10022;</span>
-      </button>
-     </div>
-    </div>
+<h3>SIZE PREVIEW</h3>
+<div class="control-row">
+<button onclick="changeSize('S',this)">S</button>
+<button onclick="changeSize('M',this)" class="active">M</button>
+<button onclick="changeSize('L',this)">L</button>
+<button onclick="changeSize('XL',this)">XL</button>
+<button onclick="changeSize('XXL',this)">XXL</button>
+<button onclick="changeSize('XXXL',this)">XXXL</button>
+</div>
 
-    <div class="ctrl-block">
-     <span class="ctrl-title">2. Select Shade</span>
-     <div class="swatch-row" id="swatchRow"></div>
-    </div>
+<h3>MODEL VIEW</h3>
+<div class="control-row">
+<button onclick="setView('full')">Full Look</button>
+<button onclick="setView('detail')">Detail</button>
+<button onclick="setView('back')">Back View</button>
+</div>
 
-    <div class="ctrl-block">
-     <span class="ctrl-title">3. Select Size (3D Model Adjusts Live)</span>
-     <div class="size-pills" id="sizePills">
-      <button class="size-pill" type="button" onclick="select3DSize('S', this)">S</button>
-      <button class="size-pill active" type="button" onclick="select3DSize('M', this)">M</button>
-      <button class="size-pill" type="button" onclick="select3DSize('L', this)">L</button>
-      <button class="size-pill" type="button" onclick="select3DSize('XL', this)">XL</button>
-      <button class="size-pill" type="button" onclick="select3DSize('XXL', this)">XXL</button>
-      <button class="size-pill" type="button" onclick="select3DSize('XXXL', this)">XXXL</button>
-     </div>
-     <div class="size-metrics" id="sizeMetrics">
-      <span><strong>Bust:</strong> 36"</span>
-      <span><strong>Waist:</strong> 30"</span>
-      <span><strong>Hip:</strong> 38"</span>
-      <span><strong>Fit:</strong> Tailored Flare</span>
-     </div>
-    </div>
+<h3>ANIMATION CONTROLS</h3>
+<div class="control-row">
+<button id="spinBtn" class="active" onclick="toggleSpin()">360° Rotation: ON</button>
+<button id="walkBtn" onclick="toggleWalk()">Runway Walk: OFF</button>
+</div>
 
-    <div class="ctrl-block">
-     <span class="ctrl-title">Dress Craftsmanship Details</span>
-     <ul class="detail-list" id="dressDetailsList">
-      <li><strong>Fabric:</strong> Rich Pure Silk Blend with natural sheen</li>
-      <li><strong>Embroidery:</strong> Hand-inspired Gold Zari neckline &amp; bodice motifs</li>
-      <li><strong>Border &amp; Drape:</strong> Scalloped 3-line Zari hem + flowing side dupatta</li>
-      <li><strong>Silhouette:</strong> 16-pleat flared Anarkali fall</li>
-     </ul>
-    </div>
-
-    <div class="studio-cta-row">
-     <button class="btn btn-gold" type="button" onclick="add3DLookToCart()">Add This 3D Look to Bag</button>
-    </div>
-   </div>
-  </div>
- </div>
+<p id="modelStatus">3D model ready. Drag to rotate and use controls to explore.</p>
+<button class="gold-btn" style="margin-top:18px;width:100%" onclick="addToBag()">ADD 3D LOOK TO BAG</button>
+</div>
+</div>
 </section>
 
-<!-- FEATURED OUTFITS -->
 <section id="shop">
- <div class="container">
-  <div class="sec-head">
-   <span class="eyebrow">Quick Boutique Order</span>
-   <h2>Featured Outfits</h2>
-   <p>Select your colour and size (S to XXXL), preview in 3D, or add directly to your shopping bag.</p>
-  </div>
-
-  <div class="products">
-
-   <article class="product">
-    <div class="product-stage">
-     <span class="product-tag">Bestseller</span>
-     <svg class="dress-svg" viewBox="0 0 140 210" aria-hidden="true">
-      <defs>
-       <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#4e183b"/>
-        <stop offset="50%" stop-color="#a83b72"/>
-        <stop offset="100%" stop-color="#4e183b"/>
-       </linearGradient>
-      </defs>
-      <path d="M52 12 L62 24 L78 24 L88 12 L102 22 L95 66 L128 195 Q70 206 12 195 L45 66 L38 22 Z" fill="url(#grad1)" stroke="#cfa95c" stroke-width="1.5"/>
-      <path d="M45 66 Q70 74 95 66" fill="none" stroke="#edd28f" stroke-width="2.5"/>
-     </svg>
-    </div>
-    <div class="product-info">
-     <h3>Magenta Elegance</h3>
-     <p class="desc">Signature royal traditional ensemble</p>
-     <div class="price">Price: Request on WhatsApp</div>
-     <label class="form-label" for="color1">Select Colour</label>
-     <select id="color1" onchange="updateDressColor('grad1', this.value)">
-      <option value="Magenta">Magenta</option>
-      <option value="Maroon">Maroon</option>
-      <option value="Black">Black</option>
-      <option value="Emerald Green">Emerald Green</option>
-     </select>
-     <label class="form-label" for="size1">Select Size</label>
-     <select id="size1">
-      <option value="">Choose Size</option>
-      <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>XXXL</option>
-     </select>
-     <div class="product-actions">
-      <button class="btn btn-gold" type="button" onclick="addToCart('Magenta Elegance','color1','size1')">Add to Bag</button>
-      <a class="btn btn-dark" href="#tryon" onclick="pickDressFromCollection('magenta')">Inspect in 3D</a>
-     </div>
-    </div>
-   </article>
-
-   <article class="product">
-    <div class="product-stage">
-     <span class="product-tag">Everyday Chic</span>
-     <svg class="dress-svg" viewBox="0 0 140 210" aria-hidden="true">
-      <defs>
-       <linearGradient id="grad2" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#b99a62"/>
-        <stop offset="50%" stop-color="#f3e4c3"/>
-        <stop offset="100%" stop-color="#b99a62"/>
-       </linearGradient>
-      </defs>
-      <path d="M52 12 L62 24 L78 24 L88 12 L102 22 L95 66 L128 195 Q70 206 12 195 L45 66 L38 22 Z" fill="url(#grad2)" stroke="#9a7532" stroke-width="1.5"/>
-      <path d="M45 66 Q70 74 95 66" fill="none" stroke="#8b6627" stroke-width="2.5"/>
-     </svg>
-    </div>
-    <div class="product-info">
-     <h3>Classic Elegance</h3>
-     <p class="desc">Refined comfort for daily grace</p>
-     <div class="price">Price: Request on WhatsApp</div>
-     <label class="form-label" for="color2">Select Colour</label>
-     <select id="color2" onchange="updateDressColor('grad2', this.value)">
-      <option value="Cream">Cream</option>
-      <option value="Rose Pink">Rose Pink</option>
-      <option value="Royal Blue">Royal Blue</option>
-      <option value="Black">Black</option>
-     </select>
-     <label class="form-label" for="size2">Select Size</label>
-     <select id="size2">
-      <option value="">Choose Size</option>
-      <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>XXXL</option>
-     </select>
-     <div class="product-actions">
-      <button class="btn btn-gold" type="button" onclick="addToCart('Classic Elegance','color2','size2')">Add to Bag</button>
-      <a class="btn btn-dark" href="#tryon" onclick="pickDressFromCollection('classic')">Inspect in 3D</a>
-     </div>
-    </div>
-   </article>
-
-   <article class="product">
-    <div class="product-stage">
-     <span class="product-tag">Festive Edition</span>
-     <svg class="dress-svg" viewBox="0 0 140 210" aria-hidden="true">
-      <defs>
-       <linearGradient id="grad3" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#142338"/>
-        <stop offset="50%" stop-color="#3c5a7d"/>
-        <stop offset="100%" stop-color="#142338"/>
-       </linearGradient>
-      </defs>
-      <path d="M52 12 L62 24 L78 24 L88 12 L102 22 L95 66 L128 195 Q70 206 12 195 L45 66 L38 22 Z" fill="url(#grad3)" stroke="#cfa95c" stroke-width="1.5"/>
-      <path d="M45 66 Q70 74 95 66" fill="none" stroke="#edd28f" stroke-width="2.5"/>
-     </svg>
-    </div>
-    <div class="product-info">
-     <h3>Festive Royal</h3>
-     <p class="desc">Grand couture for celebrations</p>
-     <div class="price">Price: Request on WhatsApp</div>
-     <label class="form-label" for="color3">Select Colour</label>
-     <select id="color3" onchange="updateDressColor('grad3', this.value)">
-      <option value="Navy Blue">Navy Blue</option>
-      <option value="Maroon">Maroon</option>
-      <option value="Champagne Gold">Champagne Gold</option>
-      <option value="Emerald Green">Emerald Green</option>
-     </select>
-     <label class="form-label" for="size3">Select Size</label>
-     <select id="size3">
-      <option value="">Choose Size</option>
-      <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>XXXL</option>
-     </select>
-     <div class="product-actions">
-      <button class="btn btn-gold" type="button" onclick="addToCart('Festive Royal','color3','size3')">Add to Bag</button>
-      <a class="btn btn-dark" href="#tryon" onclick="pickDressFromCollection('festive')">Inspect in 3D</a>
-     </div>
-    </div>
-   </article>
-
-  </div>
-
-  <p id="cartFeedback" class="cart-feedback" aria-live="polite"></p>
- </div>
+<h2 class="section-title">FEATURED COLLECTION</h2>
+<p class="section-sub">Choose your favourite look</p>
+<div class="shop-grid">
+<div class="product">
+<img src="image-11.png" alt="Magenta Elegance">
+<h3>Magenta Elegance</h3>
+<p>Women's Collection</p>
+<button class="gold-btn" onclick="orderProduct('Magenta Elegance')">ORDER NOW</button>
+</div>
+<div class="product">
+<img src="image-12.png" alt="Classic Elegance">
+<h3>Classic Elegance</h3>
+<p>Women's Collection</p>
+<button class="gold-btn" onclick="orderProduct('Classic Elegance')">ORDER NOW</button>
+</div>
+<div class="product">
+<img src="image-13.png" alt="Festive Royal">
+<h3>Festive Royal</h3>
+<p>Women's Collection</p>
+<button class="gold-btn" onclick="orderProduct('Festive Royal')">ORDER NOW</button>
+</div>
+</div>
 </section>
 
-<!-- VIP LOYALTY -->
-<section id="loyalty">
- <div class="container">
-  <div class="sec-head">
-   <span class="eyebrow">Member Privileges</span>
-   <h2>Elegant VIP Rewards</h2>
-   <p>Collect 6 boutique stamps on your digital privilege card to unlock 1 FREE selected women's dress.</p>
-  </div>
-
-  <div class="vip-card">
-   <div class="vip-top">
-    <h3>ELEGANT BRAND</h3>
-    <span class="vip-chip">VIP Privilege</span>
-   </div>
-
-   <div id="customerQR"></div>
-   <p id="customerId"></p>
-
-   <div class="stamps" id="stampSlots">
-    <div class="stamp"></div>
-    <div class="stamp"></div>
-    <div class="stamp"></div>
-    <div class="stamp"></div>
-    <div class="stamp"></div>
-    <div class="stamp"></div>
-   </div>
-
-   <p id="stampStatus">0 / 6 stamps collected</p>
-   <p id="rewardStatus">Collect 6 stamps to unlock your reward.</p>
-   <p class="small-note">Demo privilege card: stamps are stored locally in this browser.</p>
-  </div>
-
-  <details class="staff-details">
-   <summary>STAFF TOOLS &amp; QR SCANNER (DEMO)</summary>
-   <div class="scanner-box">
-    <p>Scan a customer loyalty QR code or test stamps in demo mode.</p>
-    <button class="btn btn-dark" type="button" onclick="startScanner()">Start QR Scanner</button>
-    <button class="btn btn-dark" type="button" onclick="stopScanner(false)">Stop Scanner</button>
-    <div id="reader"></div>
-    <p id="scanResult">Scanner not started.</p>
-    <div style="margin-top:14px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
-     <button class="btn btn-gold" type="button" onclick="addDemoStamp()">+1 Demo Stamp</button>
-     <button class="btn btn-dark" type="button" onclick="resetDemoStamps()">Reset Stamps</button>
-    </div>
-   </div>
-  </details>
- </div>
+<section id="loyalty" class="dark-section">
+<h2 class="section-title">ELEGANT VIP LOYALTY</h2>
+<p class="section-sub">Shop more. Collect stamps. Get rewarded.</p>
+<div class="loyalty">
+<h2 style="color:#8b682c">VIP REWARD CARD</h2>
+<p>Collect 6 stamps to receive your reward.</p>
+<div class="stamps" id="stamps">
+<div class="stamp">1</div><div class="stamp">2</div><div class="stamp">3</div><div class="stamp">4</div><div class="stamp">5</div><div class="stamp">6</div>
+</div>
+<h3>1 FREE SELECTED WOMEN'S DRESS</h3>
+<p style="font-size:12px;margin-top:10px">Demo loyalty card. Stamp progress is saved on this device.</p>
+<input id="customerId" placeholder="Enter Customer ID">
+<button class="gold-btn" onclick="addStamp()">ADD STAMP</button>
+</div>
 </section>
 
-<!-- POSTERS -->
 <section id="posters">
- <div class="container">
-  <div class="sec-head dark">
-   <span class="eyebrow">Service Highlights</span>
-   <h2>Shipping &amp; Delivery</h2>
-  </div>
-  <div class="poster-frame">
-   <img id="posterSlide" src="Shipping_20261008_213001_0000.png" alt="Shipping Poster" loading="lazy">
-  </div>
-  <div class="poster-dots">
-   <button class="poster-dot active" type="button" onclick="setPoster(0)" aria-label="Show Shipping Poster"></button>
-   <button class="poster-dot" type="button" onclick="setPoster(1)" aria-label="Show Fast Delivery Poster"></button>
-  </div>
- </div>
+<h2 class="section-title">DELIVERY & SERVICES</h2>
+<p class="section-sub">Your style, delivered with care</p>
+<div class="poster-grid">
+<img src="Shipping_20261008_213001_0000.png" alt="Shipping">
+<img src="Fast delivery_20261008_212107_0000.png" alt="Fast Delivery">
+</div>
 </section>
 
-<!-- ABOUT -->
 <section id="about">
- <div class="container">
-  <div class="about-box">
-   <span class="eyebrow">Our Philosophy</span>
-   <h2>About Elegant Brand</h2>
-   <p>Welcome to <strong>Elegant Brand &ndash; Wear Elegance Everyday</strong>. We blend timeless traditional grace with modern boutique aesthetics, allowing you to explore curated collections and customize 3D dress sizes right on our website.</p>
-  </div>
- </div>
+<h2 class="section-title">ABOUT ELEGANT BRAND</h2>
+<p class="section-sub">Wear Elegance Everyday</p>
+<div style="max-width:750px;margin:auto;text-align:center;line-height:1.9;color:#655943">
+ELEGANT BRAND brings you beautiful women's fashion for every occasion. From daily wear to special celebrations, discover styles that express your personality and elegance.
+</div>
 </section>
 
-<!-- ORDER -->
-<section id="order">
- <div class="container">
-  <div class="sec-head dark">
-   <span class="eyebrow">Concierge Ordering</span>
-   <h2>Place Your Order</h2>
-   <p>Order directly via our bespoke order form or chat personally with us on WhatsApp.</p>
-  </div>
-  <div class="order-actions">
-   <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSeTVbGQtcLP5-7rIJ34VAxXdEoaRWZLz5oCDEjDUP3f856joQ/viewform?usp=header" target="_blank" rel="noopener noreferrer">Order Form</a>
-   <a class="btn btn-outline" href="https://wa.me/917995396395" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>
-  </div>
- </div>
+<section id="order" class="dark-section">
+<h2 class="section-title">ORDER NOW</h2>
+<p class="section-sub">Place your order with ELEGANT BRAND</p>
+<div class="order-box">
+<p>Choose your favourite women's outfit and contact us to place your order.</p>
+<a class="gold-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeTVbGQtcLP5-7rIJ34VAxXdEoaRWZLz5oCDEjDUP3f856joQ/viewform?usp=header" target="_blank">ORDER THROUGH FORM</a>
+<br><br>
+<a class="gold-btn" href="https://wa.me/917995396395" target="_blank">ORDER ON WHATSAPP</a>
+</div>
 </section>
 
-<!-- FOOTER -->
-<footer id="contact">
- <h2>ELEGANT BRAND</h2>
- <p>Wear Elegance Everyday</p>
- <div class="footer-links">
-  <a class="btn btn-gold" href="https://wa.me/917995396395" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
-  <a class="btn btn-outline" href="https://www.instagram.com/elegantbrand0914/" target="_blank" rel="noopener noreferrer">Instagram</a>
- </div>
- <p class="footer-meta">WhatsApp Concierge: +91 7995396395</p>
- <p class="footer-meta">&copy; ELEGANT BRAND. Thank you for visiting.</p>
+<section id="contact">
+<h2 class="section-title">CONTACT US</h2>
+<p class="section-sub">We are happy to help you</p>
+<div style="text-align:center;line-height:2">
+<p>WhatsApp: +91 79953 96395</p>
+<p>Instagram: @elegantbrand0914</p>
+<a class="gold-btn" href="https://wa.me/917995396395" target="_blank">CHAT ON WHATSAPP</a>
+</div>
+</section>
+
+<footer>
+<h2 style="color:#d9b66d;letter-spacing:3px">ELEGANT BRAND</h2>
+<p>WEAR ELEGANCE EVERYDAY</p>
+<p><a href="https://www.instagram.com/elegantbrand0914/" target="_blank">Instagram</a> |
+<a href="https://wa.me/917995396395" target="_blank">WhatsApp</a></p>
+<p>© 2026 ELEGANT BRAND. All Rights Reserved.</p>
 </footer>
 
-<!-- SLIDE-OUT BAG DRAWER -->
-<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeCart()"></div>
-<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag">
- <div class="drawer-head">
-  <h3>Your Shopping Bag</h3>
-  <button class="drawer-close" type="button" onclick="closeCart()" aria-label="Close shopping bag">&times;</button>
- </div>
- <div class="drawer-body">
-  <p id="cartEmpty">Your luxury shopping bag is currently empty.</p>
-  <ul id="cartItems"></ul>
- </div>
- <div class="drawer-foot">
-  <button class="btn btn-gold" type="button" onclick="checkoutCart()">Order Bag on WhatsApp</button>
-  <button class="btn btn-outline" type="button" onclick="clearCart()">Clear Bag</button>
- </div>
-</aside>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-
-<!-- STANDARD UI SCRIPT -->
 <script>
-function toggleNav(){document.getElementById("navMenu").classList.toggle("open");}
-function closeNav(){document.getElementById("navMenu").classList.remove("open");}
-
-function getStore(k,f){try{const v=localStorage.getItem(k);return v!==null?v:f;}catch(e){return f;}}
-function setStore(k,v){try{localStorage.setItem(k,v);}catch(e){}}
-
-const colorPalettes={
- "Magenta":["#4e183b","#a83b72"],
- "Maroon":["#3b0a18","#7c1a34"],
- "Black":["#121113","#38343a"],
- "Emerald Green":["#0b3022","#1d6b4c"],
- "Cream":["#b99a62","#f3e4c3"],
- "Rose Pink":["#9c4b66","#e89cb5"],
- "Royal Blue":["#14234a","#2d55a6"],
- "Navy Blue":["#142338","#3c5a7d"],
- "Champagne Gold":["#8f6c2e","#e9cb87"]
-};
-
-function updateDressColor(gradId, colorName){
- const stops=document.querySelectorAll("#"+gradId+" stop");
- const pair=colorPalettes[colorName];
- if(pair && stops.length===3){
-  stops[0].setAttribute("stop-color",pair[0]);
-  stops[1].setAttribute("stop-color",pair[1]);
-  stops[2].setAttribute("stop-color",pair[0]);
- }
+let bag=[];
+function updateBag(){
+document.getElementById('bagCount').textContent=bag.length;
 }
-
-function openCart(){
- document.getElementById("cartDrawer").classList.add("open");
- document.getElementById("drawerBackdrop").classList.add("open");
+function addToBag(){
+bag.push('3D Fashion Look');
+updateBag();
+alert('3D Look added to your bag!');
 }
-function closeCart(){
- document.getElementById("cartDrawer").classList.remove("open");
- document.getElementById("drawerBackdrop").classList.remove("open");
+function orderProduct(name){
+window.open('https://wa.me/917995396395?text='+encodeURIComponent('Hello ELEGANT BRAND, I want to order '+name+'. Please share price and details.'),'_blank');
 }
-
-let cart=[];
-try{cart=JSON.parse(getStore("elegantCart","[]"))||[];}catch(e){cart=[];}
-
-let feedbackTimer=null;
-function showCartMessage(msg){
- const el=document.getElementById("cartFeedback");
- el.textContent=msg;
- clearTimeout(feedbackTimer);
- feedbackTimer=setTimeout(()=>{el.textContent="";},2600);
+function addStamp(){
+let id=document.getElementById('customerId').value.trim();
+if(!id){alert('Please enter Customer ID');return;}
+let count=Number(localStorage.getItem('eb_stamp_'+id)||0);
+if(count>=6){alert('You have collected all 6 stamps!');return;}
+count++;
+localStorage.setItem('eb_stamp_'+id,count);
+showStamps(count);
+alert('Stamp added! Total stamps: '+count);
 }
-
-function addItemDirect(name,color,size){
- cart.push({name,color,size});
- setStore("elegantCart",JSON.stringify(cart));
- updateCart();
- showCartMessage("Added "+name+" ("+color+", Size "+size+") to your bag.");
- openCart();
-}
-
-function addToCart(name,colorId,sizeId){
- const color=document.getElementById(colorId).value;
- const size=document.getElementById(sizeId).value;
- if(!size){alert("Please select a size first.");return;}
- addItemDirect(name,color,size);
-}
-
-function removeFromCart(i){
- cart.splice(i,1);
- setStore("elegantCart",JSON.stringify(cart));
- updateCart();
-}
-
-function updateCart(){
- const list=document.getElementById("cartItems");
- const empty=document.getElementById("cartEmpty");
- document.getElementById("cartCount").textContent=cart.length;
- list.innerHTML="";
- empty.style.display=cart.length?"none":"block";
-
- cart.forEach((item,index)=>{
-  const li=document.createElement("li");
-  const info=document.createElement("div");
-  const title=document.createElement("span");
-  title.className="cart-item-title";
-  title.textContent=item.name;
-  const meta=document.createElement("span");
-  meta.className="cart-item-meta";
-  meta.textContent=item.color+" • Size "+item.size;
-  info.appendChild(title);info.appendChild(meta);
-
-  const delBtn=document.createElement("button");
-  delBtn.className="remove-item";delBtn.type="button";delBtn.textContent="Remove";
-  delBtn.onclick=()=>removeFromCart(index);
-
-  li.appendChild(info);li.appendChild(delBtn);
-  list.appendChild(li);
- });
-}
-
-function clearCart(){cart=[];setStore("elegantCart","[]");updateCart();}
-
-function checkoutCart(){
- if(!cart.length){alert("Your shopping bag is empty.");return;}
- let message="Hello ELEGANT BRAND! I would like to order:\n";
- cart.forEach((item,i)=>{message+=(i+1)+". "+item.name+" - "+item.color+" - Size "+item.size+"\n";});
- message+="Please share price and availability.";
- window.open("https://wa.me/917995396395?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
-}
-updateCart();
-
-// VIP LOYALTY
-let customerId=getStore("elegantCustomerId","");
-if(!customerId){
- customerId="EB-"+Math.random().toString(36).substring(2,10).toUpperCase();
- setStore("elegantCustomerId",customerId);
-}
-document.getElementById("customerId").textContent="Member ID: "+customerId;
-if(window.QRCode){new QRCode(document.getElementById("customerQR"),{text:customerId,width:130,height:130});}
-
-let stamps=Number(getStore("elegantDemoStamps","0"));
-stamps=Math.max(0,Math.min(6,isNaN(stamps)?0:stamps));
-
-function showStamps(){
- document.querySelectorAll("#stampSlots .stamp").forEach((slot,i)=>{
-  slot.innerHTML='<img src="IMG-20260911-WA0002.jpg" alt="Elegant Brand Stamp">';
-  slot.classList.toggle("filled", i<stamps);
- });
- document.getElementById("stampStatus").textContent=stamps+" / 6 stamps collected";
- document.getElementById("rewardStatus").textContent=stamps>=6?"REWARD UNLOCKED! 1 FREE SELECTED WOMEN'S DRESS":"Collect "+(6-stamps)+" more stamps to unlock your reward.";
-}
-function addDemoStamp(){if(stamps<6){stamps++;setStore("elegantDemoStamps",String(stamps));showStamps();}}
-function resetDemoStamps(){stamps=0;setStore("elegantDemoStamps","0");showStamps();}
-showStamps();
-
-let scanner=null;
-async function startScanner(){
- if(!window.Html5Qrcode){document.getElementById("scanResult").textContent="Scanner library failed to load.";return;}
- if(scanner)return;
- scanner=new Html5Qrcode("reader");
- try{
-  await scanner.start({facingMode:"environment"},{fps:10,qrbox:{width:220,height:220}},(txt)=>{
-   document.getElementById("scanResult").textContent="QR detected: "+txt;stopScanner(true);
-  },()=>{});
-  document.getElementById("scanResult").textContent="Camera active. Point at customer QR code.";
- }catch(e){document.getElementById("scanResult").textContent="Camera permission needed (HTTPS required).";scanner=null;}
-}
-async function stopScanner(auto){
- if(scanner){try{await scanner.stop();scanner.clear();}catch(e){}scanner=null;}
- if(!auto)document.getElementById("scanResult").textContent="Scanner stopped.";
-}
-
-const posterImages=[
- {src:"Shipping_20261008_213001_0000.png",alt:"Shipping Poster"},
- {src:"Fast delivery_20261008_212107_0000.png",alt:"Fast Delivery Poster"}
-];
-let posterIndex=0;
-function setPoster(idx){
- posterIndex=idx;
- const poster=document.getElementById("posterSlide");
- poster.style.opacity="0";
- document.querySelectorAll(".poster-dot").forEach((d,i)=>d.classList.toggle("active",i===idx));
- setTimeout(()=>{poster.src=posterImages[idx].src;poster.alt=posterImages[idx].alt;poster.style.opacity="1";},350);
-}
-setInterval(()=>{setPoster((posterIndex+1)%posterImages.length);},4500);
-
-function pickDressFromCollection(key){
- if(window.select3DDress){
-  const btn=document.querySelector('.dress-tab[data-dress="'+key+'"]');
-  window.select3DDress(key, btn);
- }
+function showStamps(count){
+document.querySelectorAll('.stamp').forEach((s,i)=>{
+s.classList.toggle('filled',i<count);
+s.textContent=i<count?'★':i+1;
+});
 }
 </script>
 
-<!-- IN-SITE 3D BOUTIQUE STUDIO (THREE.JS) -->
 <script type="module">
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
-const DRESS_CATALOG = {
- magenta: {
-  title: "Magenta Elegance",
-  colors: [
-   { name:"Magenta", hex:"#7a1c4e", accent:"#e2b857" },
-   { name:"Maroon", hex:"#5e0f22", accent:"#e8c56b" },
-   { name:"Black", hex:"#1c191e", accent:"#cfa95c" },
-   { name:"Emerald Green", hex:"#0e4f38", accent:"#ebd07f" }
-  ],
-  hasDupatta: true,
-  doubleTier: false,
-  flare: 1.0,
-  details: [
-   "<strong>Fabric:</strong> Rich Pure Silk Blend with natural luster",
-   "<strong>Embroidery:</strong> Hand-inspired Gold Zari neckline & bodice motifs",
-   "<strong>Border & Drape:</strong> Scalloped 3-line Zari hem + flowing side dupatta",
-   "<strong>Silhouette:</strong> 16-pleat flared Anarkali fall"
-  ]
- },
- classic: {
-  title: "Classic Elegance",
-  colors: [
-   { name:"Cream", hex:"#ead9b8", accent:"#9c7838" },
-   { name:"Rose Pink", hex:"#c76b87", accent:"#f0d799" },
-   { name:"Royal Blue", hex:"#22458a", accent:"#e2c170" },
-   { name:"Black", hex:"#1c191e", accent:"#cfa95c" }
-  ],
-  hasDupatta: false,
-  doubleTier: false,
-  flare: 0.78,
-  details: [
-   "<strong>Fabric:</strong> Breathable Cotton-Silk with subtle weave",
-   "<strong>Neckline:</strong> Tailored boutique collar with fine gold piping",
-   "<strong>Border:</strong> Minimalist metallic trim & sleek A-line drape",
-   "<strong>Occasion:</strong> Office Wear, College & Daily Elegance"
-  ]
- },
- festive: {
-  title: "Festive Royal",
-  colors: [
-   { name:"Navy Blue", hex:"#192d4a", accent:"#f0ca6e" },
-   { name:"Maroon", hex:"#611024", accent:"#f0ca6e" },
-   { name:"Champagne Gold", hex:"#b58c42", accent:"#fff0ba" },
-   { name:"Emerald Green", hex:"#0e4c36", accent:"#f0ca6e" }
-  ],
-  hasDupatta: true,
-  doubleTier: true,
-  flare: 1.18,
-  details: [
-   "<strong>Fabric:</strong> Heavy Royal Brocade & Shimmer Georgette",
-   "<strong>Embroidery:</strong> Grand bridal-grade zari bodice & waist belt",
-   "<strong>Tiered Gown:</strong> Double-layer flared skirt with wide gold border",
-   "<strong>Occasion:</strong> Weddings, Engagements & Festive Nights"
-  ]
- }
-};
+const box=document.getElementById('threeBox');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color('#17130e');
 
-const SIZE_SPECS = {
- S:    { bust:'34"', waist:'28"', hip:'36"', fit:'Petite Tailored',  scaleXZ:0.88, scaleY:0.98, armShift:0.0 },
- M:    { bust:'36"', waist:'30"', hip:'38"', fit:'Standard Fit',     scaleXZ:0.96, scaleY:1.00, armShift:0.015 },
- L:    { bust:'38"', waist:'32"', hip:'40"', fit:'Comfort Tailored', scaleXZ:1.04, scaleY:1.01, armShift:0.032 },
- XL:   { bust:'40"', waist:'34"', hip:'42"', fit:'Curvy Classic',    scaleXZ:1.12, scaleY:1.02, armShift:0.052 },
- XXL:  { bust:'42"', waist:'36"', hip:'44"', fit:'Plus Grace',       scaleXZ:1.21, scaleY:1.03, armShift:0.072 },
- XXXL: { bust:'44"', waist:'38"', hip:'46"', fit:'Royal Plus Fit',   scaleXZ:1.30, scaleY:1.04, armShift:0.095 }
-};
+const camera=new THREE.PerspectiveCamera(35,box.clientWidth/box.clientHeight,.1,100);
+camera.position.set(0,1.7,5.8);
 
-let state = {
- dressKey: "magenta",
- colorObj: DRESS_CATALOG.magenta.colors[0],
- sizeKey: "M",
- autoRotate: true
-};
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setSize(box.clientWidth,box.clientHeight);
+renderer.shadowMap.enabled=true;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+box.appendChild(renderer.domElement);
 
-// PROCEDURAL HIGH-DETAIL SILK + ZARI TEXTURE GENERATOR
-function createDressTexture(baseHex, accentHex, doubleTier){
- const canvas = document.createElement("canvas");
- canvas.width = 1024;
- canvas.height = 1024;
- const ctx = canvas.getContext("2d");
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.autoRotate=true;
+controls.autoRotateSpeed=1.5;
+controls.target.set(0,1.15,0);
+controls.minDistance=3;
+controls.maxDistance=8;
 
- ctx.fillStyle = baseHex;
- ctx.fillRect(0, 0, 1024, 1024);
+scene.add(new THREE.HemisphereLight(0xffffff,0x49351d,2));
+const light=new THREE.DirectionalLight(0xffe0a0,3);
+light.position.set(3,5,4);
+scene.add(light);
+const fill=new THREE.PointLight(0xffffff,1.2);
+fill.position.set(-3,2,3);
+scene.add(fill);
 
- // Fine silk vertical/horizontal weave lines
- ctx.strokeStyle = "rgba(255,255,255,0.035)";
- ctx.lineWidth = 1;
- for(let y=0; y<1024; y+=4){
-  ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(1024,y); ctx.stroke();
- }
- ctx.strokeStyle = "rgba(0,0,0,0.045)";
- for(let x=0; x<1024; x+=6){
-  ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,1024); ctx.stroke();
- }
-
- // Subtle vertical pleat shading
- for(let x=0; x<1024; x+=32){
-  const g = ctx.createLinearGradient(x, 0, x+32, 0);
-  g.addColorStop(0, "rgba(0,0,0,0.16)");
-  g.addColorStop(0.5, "rgba(255,255,255,0.07)");
-  g.addColorStop(1, "rgba(0,0,0,0.16)");
-  ctx.fillStyle = g;
-  ctx.fillRect(x, 220, 32, 804);
- }
-
- // Scatter delicate gold zari motifs across skirt & bodice
- ctx.fillStyle = accentHex;
- ctx.globalAlpha = 0.72;
- for(let y=120; y<820; y+=90){
-  for(let x=24; x<1024; x+=64){
-   const offsetX = (Math.floor(y/90)%2===0) ? x : x+32;
-   ctx.beginPath();
-   ctx.moveTo(offsetX, y-7);
-   ctx.lineTo(offsetX+5, y);
-   ctx.lineTo(offsetX, y+7);
-   ctx.lineTo(offsetX-5, y);
-   ctx.closePath();
-   ctx.fill();
-  }
- }
- ctx.globalAlpha = 1;
-
- // Heavy Zari Hem Border (Bottom)
- const borderTop = doubleTier ? 850 : 895;
- const grad = ctx.createLinearGradient(0, borderTop, 0, 1024);
- grad.addColorStop(0, accentHex);
- grad.addColorStop(0.5, "#fff2bd");
- grad.addColorStop(1, accentHex);
-
- ctx.fillStyle = accentHex;
- ctx.fillRect(0, borderTop, 1024, 10);
- ctx.fillRect(0, borderTop+18, 1024, 5);
- ctx.fillStyle = grad;
- ctx.fillRect(0, borderTop+32, 1024, 72);
-
- // Paisley/Geometric border pattern inside zari band
- ctx.fillStyle = baseHex;
- for(let x=16; x<1024; x+=32){
-  ctx.beginPath();
-  ctx.arc(x, borderTop+68, 10, 0, Math.PI*2);
-  ctx.fill();
-  ctx.fillStyle = "#fff4c7";
-  ctx.beginPath();
-  ctx.arc(x, borderTop+68, 4, 0, Math.PI*2);
-  ctx.fill();
-  ctx.fillStyle = baseHex;
- }
-
- // Bodice Neckline & Chest Embroidery Zone (Top of UV)
- ctx.fillStyle = accentHex;
- ctx.fillRect(0, 18, 1024, 14);
- for(let x=12; x<1024; x+=28){
-  ctx.beginPath();
-  ctx.arc(x, 62, 6, 0, Math.PI*2);
-  ctx.fill();
- }
-
- const tex = new THREE.CanvasTexture(canvas);
- tex.colorSpace = THREE.SRGBColorSpace;
- tex.wrapS = THREE.RepeatWrapping;
- tex.needsUpdate = true;
- return tex;
-}
-
-// SCENE SETUP
-const canvas = document.getElementById("threeCanvas");
-const stage = canvas.parentElement;
-
-const scene = new THREE.Scene();
-
-const camera = new THREE.PerspectiveCamera(38, stage.clientWidth / stage.clientHeight, 0.1, 50);
-camera.position.set(0, 1.32, 3.35);
-
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(stage.clientWidth, stage.clientHeight);
-renderer.shadowMap.enabled = true;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.15;
-
-const controls = new OrbitControls(camera, canvas);
-controls.enableDamping = true;
-controls.dampingFactor = 0.07;
-controls.target.set(0, 1.02, 0);
-controls.minDistance = 0.85;
-controls.maxDistance = 5.2;
-controls.maxPolarAngle = Math.PI * 0.56;
-controls.minPolarAngle = Math.PI * 0.15;
-controls.autoRotate = true;
-controls.autoRotateSpeed = 1.4;
-
-// STUDIO LIGHTING
-const ambient = new THREE.AmbientLight(0xfff5e4, 1.15);
-scene.add(ambient);
-
-const keyLight = new THREE.DirectionalLight(0xfff2d6, 2.3);
-keyLight.position.set(2.5, 4.2, 3.2);
-keyLight.castShadow = true;
-scene.add(keyLight);
-
-const rimLight = new THREE.DirectionalLight(0xedd28f, 1.4);
-rimLight.position.set(-2.8, 3.0, -2.5);
-scene.add(rimLight);
-
-const fillLight = new THREE.PointLight(0xffdfb0, 0.9, 10);
-fillLight.position.set(0, 1.5, 2.5);
-scene.add(fillLight);
-
-// LUXURY BOUTIQUE TURNTABLE PEDESTAL
-const pedestal = new THREE.Mesh(
- new THREE.CylinderGeometry(0.72, 0.78, 0.1, 64),
- new THREE.MeshStandardMaterial({ color:0x14100b, roughness:0.35, metalness:0.45 })
+const floor=new THREE.Mesh(
+new THREE.CircleGeometry(3,64),
+new THREE.MeshStandardMaterial({color:0x302719,roughness:.8})
 );
-pedestal.position.y = -0.05;
-pedestal.receiveShadow = true;
-scene.add(pedestal);
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-.03;
+scene.add(floor);
 
-const goldRing = new THREE.Mesh(
- new THREE.TorusGeometry(0.73, 0.012, 16, 80),
- new THREE.MeshStandardMaterial({ color:0xd8b263, roughness:0.25, metalness:0.9 })
+const model=new THREE.Group();
+scene.add(model);
+
+const material=(color,metal=0,rough=.55)=>new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough});
+
+const skin=material('#c58b68');
+const gold=material('#d6ad5c',.75,.3);
+const hair=material('#17100d');
+const dressMat=material('#a00055',.25,.35);
+
+function sphere(parent,x,y,z,sx,sy,sz,mat){
+const m=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),mat);
+m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m;
+}
+function cylinder(parent,x,y,z,rt,rb,h,mat){
+const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,32),mat);
+m.position.set(x,y,z);parent.add(m);return m;
+}
+function capsule(parent,x,y,z,r,h,mat){
+const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,h,6,12),mat);
+m.position.set(x,y,z);parent.add(m);return m;
+}
+
+// Body
+const torso=sphere(model,0,1.35,0,.31,.48,.19,skin);
+const neck=cylinder(model,0,1.85,0,.09,.09,.18,skin);
+const head=sphere(model,0,2.08,0,.19,.25,.18,skin);
+const hairCap=sphere(model,0,2.18,-.045,.205,.22,.19,hair);
+hairCap.scale.set(.205,.22,.19);
+sphere(model,-.19,2.06,-.015,.06,.18,.15,hair);
+sphere(model,.19,2.06,-.015,.06,.18,.15,hair);
+
+// Hair down the back
+capsule(model,0,1.86,-.16,.12,.45,hair);
+
+// Arms with pivot joints
+function makeArm(side){
+const pivot=new THREE.Group();
+pivot.position.set(side*.31,1.68,0);
+model.add(pivot);
+capsule(pivot,side*.04,-.22,0,.075,.32,skin);
+sphere(pivot,side*.04,-.43,0,.07,.07,.07,skin);
+capsule(pivot,side*.04,-.62,0,.06,.3,skin);
+sphere(pivot,side*.04,-.8,.015,.06,.07,.06,skin);
+return pivot;
+}
+const leftArm=makeArm(-1);
+const rightArm=makeArm(1);
+
+// Legs
+function makeLeg(side){
+const pivot=new THREE.Group();
+pivot.position.set(side*.13,.88,0);
+model.add(pivot);
+capsule(pivot,0,-.22,0,.085,.28,skin);
+const knee=new THREE.Group();
+knee.position.y=-.45;
+pivot.add(knee);
+capsule(knee,0,-.2,0,.065,.3,skin);
+const foot=sphere(knee,0,-.39,.09,.075,.06,.15,skin);
+return {pivot,knee};
+}
+const leftLeg=makeLeg(-1);
+const rightLeg=makeLeg(1);
+
+// Dress upper bodice
+const bodice=sphere(model,0,1.42,.015,.34,.43,.22,dressMat);
+const waist=cylinder(model,0,1.08,0,.27,.31,.16,dressMat);
+
+// Flared skirt
+const skirtGeo=new THREE.CylinderGeometry(.25,.72,.85,64,1,true);
+const skirt=new THREE.Mesh(skirtGeo,dressMat);
+skirt.position.y=.61;
+model.add(skirt);
+
+// Skirt inner lining
+const lining=new THREE.Mesh(
+new THREE.CylinderGeometry(.24,.70,.84,64,1,true),
+material('#5b1534',0,.7)
 );
-goldRing.rotation.x = Math.PI/2;
-goldRing.position.y = 0.002;
-scene.add(goldRing);
+lining.position.y=.61;
+model.add(lining);
 
-// MANNEQUIN ("3D AMMAYI") + DRESS GROUPS
-const modelRoot = new THREE.Group();
-scene.add(modelRoot);
+// Gold waist and hem
+const belt=new THREE.Mesh(new THREE.TorusGeometry(.29,.025,12,64),gold);
+belt.rotation.x=Math.PI/2;
+belt.position.y=1.08;
+model.add(belt);
+const hem=new THREE.Mesh(new THREE.TorusGeometry(.70,.025,12,64),gold);
+hem.rotation.x=Math.PI/2;
+hem.position.y=.19;
+model.add(hem);
 
-const skinMat = new THREE.MeshStandardMaterial({
- color: 0xd9b38c, // Warm sculpted satin-bronze mannequin tone
- roughness: 0.42,
- metalness: 0.12
-});
-const goldMat = new THREE.MeshStandardMaterial({
- color: 0xe6be68,
- roughness: 0.25,
- metalness: 0.88
-});
-const dressMat = new THREE.MeshStandardMaterial({
- color: 0xffffff,
- roughness: 0.52,
- metalness: 0.12,
- side: THREE.DoubleSide
-});
-const dupattaMat = new THREE.MeshStandardMaterial({
- color: 0x7a1c4e,
- roughness: 0.45,
- metalness: 0.15,
- transparent: true,
- opacity: 0.92,
- side: THREE.DoubleSide
-});
+// Decorative embroidery
+for(let i=0;i<18;i++){
+const a=i/18*Math.PI*2;
+const dot=sphere(model,Math.sin(a)*.52,.42,Math.cos(a)*.52,.025,.035,.025,gold);
+}
+for(let i=0;i<5;i++){
+const line=new THREE.Mesh(new THREE.TorusGeometry(.34+i*.065,.009,8,48),gold);
+line.rotation.x=Math.PI/2;
+line.position.y=.35+i*.13;
+model.add(line);
+}
 
-// 1. Head & Neck Group (stays proportional, sits on top of torso)
-const headGroup = new THREE.Group();
-const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.105, 32, 32), skinMat);
-headMesh.scale.set(0.92, 1.16, 0.98);
-headMesh.position.y = 1.72;
-headGroup.add(headMesh);
-
-// Sculpted hair bun silhouette
-const hairMesh = new THREE.Mesh(
- new THREE.SphereGeometry(0.108, 28, 28),
- new THREE.MeshStandardMaterial({ color:0x1b1510, roughness:0.65 })
+// Dupatta
+const dupatta=new THREE.Mesh(
+new THREE.PlaneGeometry(.48,1.1),
+new THREE.MeshStandardMaterial({color:'#e0b8cf',side:THREE.DoubleSide,transparent:true,opacity:.88})
 );
-hairMesh.scale.set(0.96, 1.05, 1.02);
-hairMesh.position.set(0, 1.745, -0.018);
-headGroup.add(hairMesh);
+dupatta.position.set(.27,1.12,.23);
+dupatta.rotation.z=-.18;
+model.add(dupatta);
 
-const bunMesh = new THREE.Mesh(
- new THREE.SphereGeometry(0.055, 24, 24),
- new THREE.MeshStandardMaterial({ color:0x1b1510, roughness:0.65 })
-);
-bunMesh.position.set(0, 1.76, -0.11);
-headGroup.add(bunMesh);
+// Earrings
+sphere(model,-.2,2.0,.05,.035,.07,.035,gold);
+sphere(model,.2,2.0,.05,.035,.07,.035,gold);
 
-const neckMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.055, 0.12, 24), skinMat);
-neckMesh.position.y = 1.56;
-headGroup.add(neckMesh);
-modelRoot.add(headGroup);
+let walking=false;
+let spin=true;
+let walkTime=0;
+let currentColor='#a00055';
 
-// 2. Sculpted Body + Dress Group (scales cleanly with S - XXXL)
-const bodyGroup = new THREE.Group();
-modelRoot.add(bodyGroup);
-
-// Upper chest/shoulders (mannequin skin)
-const shoulderPts = [
- new THREE.Vector2(0.055, 1.52),
- new THREE.Vector2(0.155, 1.46),
- new THREE.Vector2(0.165, 1.38),
- new THREE.Vector2(0.145, 1.28)
-];
-const shoulderMesh = new THREE.Mesh(new THREE.LatheGeometry(shoulderPts, 48), skinMat);
-shoulderMesh.scale.set(1, 1, 0.72);
-bodyGroup.add(shoulderMesh);
-
-// Bodice (fitted upper dress)
-const bodicePts = [
- new THREE.Vector2(0.152, 1.44),
- new THREE.Vector2(0.172, 1.32), // bust curve
- new THREE.Vector2(0.128, 1.15), // waist curve
- new THREE.Vector2(0.142, 1.06)
-];
-const bodiceGeo = new THREE.LatheGeometry(bodicePts, 56);
-const bodiceMesh = new THREE.Mesh(bodiceGeo, dressMat);
-bodiceMesh.scale.set(1, 1, 0.74);
-bodiceMesh.castShadow = true;
-bodyGroup.add(bodiceMesh);
-
-// Gold Zari Waist Belt
-const beltMesh = new THREE.Mesh(new THREE.TorusGeometry(0.132, 0.015, 16, 60), goldMat);
-beltMesh.rotation.x = Math.PI/2;
-beltMesh.scale.set(1, 0.76, 1);
-beltMesh.position.y = 1.13;
-bodyGroup.add(beltMesh);
-
-// Gold Necklace Detail
-const necklace = new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.008, 12, 48), goldMat);
-necklace.rotation.x = Math.PI * 0.42;
-necklace.position.set(0, 1.47, 0.032);
-bodyGroup.add(necklace);
-
-// Flowing Pleated Skirt
-let skirtMesh = null;
-let tierMesh = null;
-
-function buildSkirt(flareFactor, doubleTier){
- if(skirtMesh){ bodyGroup.remove(skirtMesh); skirtMesh.geometry.dispose(); }
- if(tierMesh){ bodyGroup.remove(tierMesh); tierMesh.geometry.dispose(); }
-
- const skirtPts = [
-  new THREE.Vector2(0.134, 1.13),
-  new THREE.Vector2(0.19 * flareFactor + 0.03, 0.92),
-  new THREE.Vector2(0.28 * flareFactor + 0.04, 0.65),
-  new THREE.Vector2(0.38 * flareFactor + 0.05, 0.35),
-  new THREE.Vector2(0.46 * flareFactor + 0.05, 0.08)
- ];
- const geo = new THREE.LatheGeometry(skirtPts, 72);
- // Add organic vertical fabric pleat waves
- const pos = geo.attributes.position;
- for(let i=0; i<pos.count; i++){
-  const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
-  const angle = Math.atan2(z, x);
-  const depth = Math.max(0, (1.13 - y)) * 0.022;
-  const wave = Math.sin(angle * 16) * depth;
-  const r = Math.hypot(x, z);
-  if(r > 0.01){
-   pos.setX(i, x + (x/r)*wave);
-   pos.setZ(i, z + (z/r)*wave * 0.85);
-  }
- }
- geo.computeVertexNormals();
-
- skirtMesh = new THREE.Mesh(geo, dressMat);
- skirtMesh.scale.set(1, 1, 0.85);
- skirtMesh.castShadow = true;
- skirtMesh.receiveShadow = true;
- bodyGroup.add(skirtMesh);
-
- if(doubleTier){
-  const tierPts = [
-   new THREE.Vector2(0.145, 1.13),
-   new THREE.Vector2(0.24 * flareFactor, 0.82),
-   new THREE.Vector2(0.33 * flareFactor, 0.56)
-  ];
-  const tGeo = new THREE.LatheGeometry(tierPts, 64);
-  tierMesh = new THREE.Mesh(tGeo, dressMat);
-  tierMesh.scale.set(1, 1, 0.86);
-  bodyGroup.add(tierMesh);
- }
-}
-
-// 3. Flowing Dupatta Sash
-const dupattaCurve = new THREE.CatmullRomCurve3([
- new THREE.Vector3(-0.14, 1.44, 0.08),
- new THREE.Vector3(-0.04, 1.32, 0.14),
- new THREE.Vector3(0.14, 1.10, 0.13),
- new THREE.Vector3(0.24, 0.72, 0.16),
- new THREE.Vector3(0.28, 0.28, 0.12),
- new THREE.Vector3(0.24, 0.16, -0.14),
- new THREE.Vector3(-0.06, 1.25, -0.14),
- new THREE.Vector3(-0.14, 1.44, -0.05)
-]);
-const dupattaMesh = new THREE.Mesh(
- new THREE.TubeGeometry(dupattaCurve, 64, 0.036, 12, false),
- dupattaMat
-);
-dupattaMesh.scale.set(1, 1, 0.65);
-bodyGroup.add(dupattaMesh);
-
-// 4. Arms (graceful boutique pose, shift smoothly when size increases)
-function createArm(side){
- const arm = new THREE.Group();
- const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.030, 0.27, 20), skinMat);
- upper.position.set(0, -0.13, 0);
- upper.rotation.z = side * 0.16;
- arm.add(upper);
-
- const fore = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.021, 0.25, 20), skinMat);
- fore.position.set(side * 0.03, -0.36, 0.04);
- fore.rotation.z = side * -0.08;
- fore.rotation.x = -0.25;
- arm.add(fore);
-
- // Gold bangle detail on wrist
- const bangle = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.004, 10, 24), goldMat);
- bangle.rotation.x = Math.PI/2;
- bangle.position.set(side * 0.02, -0.45, 0.07);
- arm.add(bangle);
-
- arm.position.set(side * 0.185, 1.43, 0);
- return arm;
-}
-const leftArm = createArm(-1);
-const rightArm = createArm(1);
-modelRoot.add(leftArm);
-modelRoot.add(rightArm);
-
-// APPLY DRESS & COLOR
-function applyDressTo3D(){
- const cfg = DRESS_CATALOG[state.dressKey];
- buildSkirt(cfg.flare, cfg.doubleTier);
- dupattaMesh.visible = cfg.hasDupatta;
-
- const tex = createDressTexture(state.colorObj.hex, state.colorObj.accent, cfg.doubleTier);
- if(dressMat.map) dressMat.map.dispose();
- dressMat.map = tex;
- dressMat.needsUpdate = true;
-
- dupattaMat.color.set(state.colorObj.hex);
- goldMat.color.set(state.colorObj.accent);
-
- document.getElementById("dressDetailsList").innerHTML =
-  cfg.details.map(d => "<li>"+d+"</li>").join("");
-
- updateStageBadge();
-}
-
-function renderColorSwatches(){
- const cfg = DRESS_CATALOG[state.dressKey];
- const row = document.getElementById("swatchRow");
- row.innerHTML = "";
-
- cfg.colors.forEach((c, idx)=>{
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "swatch" + (idx===0 ? " active" : "");
-  btn.innerHTML = '<span class="swatch-dot" style="background:'+c.hex+'"></span>'+c.name;
-  btn.onclick = ()=>{
-   state.colorObj = c;
-   row.querySelectorAll(".swatch").forEach(s=>s.classList.remove("active"));
-   btn.classList.add("active");
-   applyDressTo3D();
-  };
-  row.appendChild(btn);
- });
-}
-
-function updateStageBadge(){
- const title = DRESS_CATALOG[state.dressKey].title;
- document.getElementById("stageDressBadge").textContent =
-  title + " • " + state.colorObj.name + " • Size " + state.sizeKey;
-}
-
-// EXPOSE GLOBAL CONTROLS FOR HTML BUTTONS
-window.select3DDress = function(dressKey, btnEl){
- if(!DRESS_CATALOG[dressKey]) return;
- state.dressKey = dressKey;
- state.colorObj = DRESS_CATALOG[dressKey].colors[0];
-
- document.querySelectorAll(".dress-tab").forEach(t=>t.classList.remove("active"));
- if(btnEl) btnEl.classList.add("active");
-
- renderColorSwatches();
- applyDressTo3D();
+window.toggleSpin=()=>{
+spin=!spin;
+controls.autoRotate=spin;
+document.getElementById('spinBtn').textContent='360° Rotation: '+(spin?'ON':'OFF');
+document.getElementById('spinBtn').classList.toggle('active',spin);
+};
+window.toggleWalk=()=>{
+walking=!walking;
+document.getElementById('walkBtn').textContent='Runway Walk: '+(walking?'ON':'OFF');
+document.getElementById('walkBtn').classList.toggle('active',walking);
+document.getElementById('modelStatus').textContent=walking?'Runway walking animation is ON.':'Runway walking animation is OFF.';
 };
 
-window.select3DSize = function(sizeKey, btnEl){
- if(!SIZE_SPECS[sizeKey]) return;
- state.sizeKey = sizeKey;
- document.querySelectorAll(".size-pill").forEach(p=>p.classList.remove("active"));
- if(btnEl) btnEl.classList.add("active");
-
- const m = SIZE_SPECS[sizeKey];
- document.getElementById("sizeMetrics").innerHTML =
-  '<span><strong>Bust:</strong> '+m.bust+'</span>'+
-  '<span><strong>Waist:</strong> '+m.waist+'</span>'+
-  '<span><strong>Hip:</strong> '+m.hip+'</span>'+
-  '<span><strong>Fit:</strong> '+m.fit+'</span>';
-
- updateStageBadge();
+window.changeColor=(color)=>{
+currentColor=color;
+dressMat.color.set(color);
+lining.material.color.set(color).multiplyScalar(.55);
 };
-
-// CAMERA PRESETS FOR CLOSE-UP DETAIL INSPECTION
-let camGoalPos = null;
-let camGoalTarget = null;
-
-window.set3DCamera = function(mode, btnEl){
- document.querySelectorAll(".cam-btn:not(#autoRotateBtn)").forEach(b=>b.classList.remove("active"));
- if(btnEl) btnEl.classList.add("active");
-
- if(mode === "full"){
-  camGoalPos = new THREE.Vector3(0, 1.32, 3.35);
-  camGoalTarget = new THREE.Vector3(0, 1.02, 0);
- } else if(mode === "bodice"){
-  camGoalPos = new THREE.Vector3(0.25, 1.38, 1.18);
-  camGoalTarget = new THREE.Vector3(0, 1.28, 0);
- } else if(mode === "hem"){
-  camGoalPos = new THREE.Vector3(0.35, 0.36, 1.28);
-  camGoalTarget = new THREE.Vector3(0, 0.24, 0);
- } else if(mode === "back"){
-  camGoalPos = new THREE.Vector3(0, 1.32, -3.15);
-  camGoalTarget = new THREE.Vector3(0, 1.02, 0);
- }
-};
-
-window.toggle3DRotate = function(btnEl){
- state.autoRotate = !state.autoRotate;
- controls.autoRotate = state.autoRotate;
- btnEl.textContent = "Auto Spin: " + (state.autoRotate ? "ON" : "OFF");
- btnEl.classList.toggle("active", state.autoRotate);
-};
-
-window.add3DLookToCart = function(){
- const title = DRESS_CATALOG[state.dressKey].title;
- addItemDirect(title, state.colorObj.name, state.sizeKey);
-};
-
-// INITIALIZE 3D STUDIO
-renderColorSwatches();
-applyDressTo3D();
-
-// RESIZE HANDLER
-window.addEventListener("resize", ()=>{
- const w = stage.clientWidth, h = stage.clientHeight;
- camera.aspect = w / h;
- camera.updateProjectionMatrix();
- renderer.setSize(w, h);
+window.selectDress=(type,button)=>{
+document.querySelectorAll('.controls-panel button').forEach(b=>{
+if(b.textContent.includes('Elegance')||b.textContent.includes('Royal'))b.classList.remove('active');
 });
+button.classList.add('active');
+if(type==='magenta')changeColor('#a00055');
+if(type==='classic')changeColor('#171717');
+if(type==='royal')changeColor('#8d1721');
+};
+window.changeSize=(size,button)=>{
+document.querySelectorAll('.controls-panel button').forEach(b=>{
+if(['S','M','L','XL','XXL','XXXL'].includes(b.textContent))b.classList.remove('active');
+});
+button.classList.add('active');
+const scales={S:.88,M:1,L:1.07,XL:1.14,XXL:1.22,XXXL:1.3};
+const s=scales[size]||1;
+model.scale.set(s,s,1);
+document.getElementById('modelStatus').textContent='Selected size preview: '+size+'. This is a visual size preview, not a body measurement fitting.';
+};
+window.setView=(view)=>{
+if(view==='full'){camera.position.set(0,1.7,5.8);controls.target.set(0,1.15,0);}
+if(view==='detail'){camera.position.set(0,.95,3.1);controls.target.set(0,1.25,0);}
+if(view==='back'){camera.position.set(0,1.7,-5.8);controls.target.set(0,1.15,0);}
+};
 
-// SMOOTH ANIMATION LOOP (MORPHS SIZE PROPORTIONS & CAMERA)
-let curXZ = SIZE_SPECS.M.scaleXZ;
-let curY  = SIZE_SPECS.M.scaleY;
-let curArm = SIZE_SPECS.M.armShift;
+window.addToBag=()=>{
+document.getElementById('modelStatus').textContent='Your selected 3D look has been added to the bag.';
+};
 
 function animate(){
- requestAnimationFrame(animate);
-
- const targetSpec = SIZE_SPECS[state.sizeKey];
- curXZ += (targetSpec.scaleXZ - curXZ) * 0.1;
- curY  += (targetSpec.scaleY  - curY)  * 0.1;
- curArm += (targetSpec.armShift - curArm) * 0.1;
-
- bodyGroup.scale.set(curXZ, curY, curXZ);
- headGroup.position.y = (curY - 1.0) * 1.45;
- leftArm.position.x = -(0.185 + curArm);
- rightArm.position.x = (0.185 + curArm);
- leftArm.position.y = 1.43 * curY;
- rightArm.position.y = 1.43 * curY;
-
- if(camGoalPos && camGoalTarget){
-  camera.position.lerp(camGoalPos, 0.08);
-  controls.target.lerp(camGoalTarget, 0.08);
-  if(camera.position.distanceTo(camGoalPos) < 0.03){
-   camGoalPos = null;
-   camGoalTarget = null;
-  }
- }
-
- controls.update();
- renderer.render(scene, camera);
+requestAnimationFrame(animate);
+const t=performance.now()*.001;
+if(walking){
+walkTime+=.075;
+const swing=Math.sin(walkTime)*.48;
+leftLeg.pivot.rotation.x=swing;
+rightLeg.pivot.rotation.x=-swing;
+leftLeg.knee.rotation.x=Math.max(0,Math.sin(walkTime+1))*0.65;
+rightLeg.knee.rotation.x=Math.max(0,Math.sin(walkTime+Math.PI+1))*0.65;
+leftArm.rotation.x=-swing*.65;
+rightArm.rotation.x=swing*.65;
+model.position.y=Math.abs(Math.sin(walkTime*2))*.035;
+}else{
+leftLeg.pivot.rotation.x=0;
+rightLeg.pivot.rotation.x=0;
+leftLeg.knee.rotation.x=0;
+rightLeg.knee.rotation.x=0;
+leftArm.rotation.x=0;
+rightArm.rotation.x=0;
+model.position.y=0;
+}
+dupatta.rotation.z=-.18+Math.sin(t*2)*.025;
+skirt.rotation.z=Math.sin(t*1.5)*.012;
+controls.update();
+renderer.render(scene,camera);
 }
 animate();
+
+window.addEventListener('resize',()=>{
+const w=box.clientWidth,h=box.clientHeight;
+camera.aspect=w/h;
+camera.updateProjectionMatrix();
+renderer.setSize(w,h);
+});
 </script>
 
 </body>
